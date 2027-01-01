@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>불가사의한 던전</title>
+<meta name="description" content="깜빵에서 함께 살아남는 PC 멀티플레이 게임. 가입하고 기록을 남기세요.">
+<style>
+:root { color-scheme: dark; --bg: #14130f; --slab: #201e18; --line: #3b372c; --text: #ece5d4; --dim: #a89f8a; --torch: #f0a03c; --bad: #ff8b73; --good: #a9cf7a }
+* { box-sizing: border-box }
+body { margin: 0; min-height: 100vh; background: radial-gradient(60rem 34rem at 78% -6rem, #47300f 0, transparent 70%) no-repeat var(--bg); color: var(--text); font: 17px/1.65 "Malgun Gothic", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif; word-break: keep-all }
+main { max-width: 62rem; margin: auto; padding: clamp(2rem, 8vw, 6rem) 1.25rem 3rem; display: grid; grid-template-columns: 1.15fr 1fr; gap: clamp(2rem, 6vw, 5rem); align-items: start }
+h1 { font-size: clamp(2.4rem, 7vw, 4rem); line-height: 1.1; letter-spacing: -.04em; margin: 0 0 1rem }
+h2 { font-size: 1.35rem; margin: 0 0 1rem }
+p { margin: 0 0 1rem; color: var(--dim); max-width: 32rem }
+ol { padding-left: 1.3rem; margin: 2rem 0 0; color: var(--dim) } li { margin: .4rem 0 } li::marker { color: var(--torch); font-weight: 700 }
+.slab { background: var(--slab); border: 1px solid var(--line); border-top: 3px solid var(--torch); border-radius: 6px; padding: 1.5rem }
+.tabs { display: flex; gap: 1.25rem; margin-bottom: 1.25rem }
+.tabs button { background: none; border: 0; border-bottom: 2px solid transparent; border-radius: 0; color: var(--dim); padding: .35rem 0; width: auto }
+.tabs button[aria-pressed=true] { color: var(--text); border-color: var(--torch) }
+label { display: block; margin-bottom: 1rem; font-weight: 600 } label small { display: block; font-weight: 400; color: var(--dim) }
+input { width: 100%; margin-top: .3rem; padding: .7rem .8rem; font: inherit; color: var(--text); background: var(--bg); border: 1px solid #6d6551; border-radius: 4px }
+button { width: 100%; padding: .75rem 1rem; font: inherit; font-weight: 700; cursor: pointer; border: 0; border-radius: 4px; background: var(--torch); color: #1b1205 }
+button:disabled { opacity: .55; cursor: wait } button.quiet { background: none; color: var(--text); border: 1px solid #6d6551 }
+:focus-visible { outline: 3px solid var(--torch); outline-offset: 2px }
+#say { min-height: 1.65em; margin: .9rem 0 0; color: var(--bad) } #say.good { color: var(--good) }
+dl { margin: 0 0 1.5rem } dt { color: var(--dim); font-size: .95rem } dd { margin: 0 0 1rem; font-size: 1.15rem } dd.best { font-size: 2.6rem; font-weight: 800; line-height: 1.2; color: var(--torch) }
+[hidden] { display: none !important }
+@media (max-width: 48rem) { main { grid-template-columns: 1fr } }
+</style>
+<main>
+  <section>
+    <h1>불가사의한 던전</h1>
+    <p>라운드마다 몰려오는 적을 깜빵 안에서 함께 막아내는 PC 멀티플레이 게임입니다.</p>
+    <ol>
+      <li>여기서 가입합니다.</li>
+      <li>게임을 켜고 같은 이메일과 비밀번호로 로그인합니다.</li>
+      <li>기록이 계정에 남아서, 다음에 들어와도 이어집니다.</li>
+    </ol>
+  </section>
+  <section class="slab">
+    <form id="door">
+      <div class="tabs">
+        <button type="button" id="to-join" aria-pressed="true">회원가입</button>
+        <button type="button" id="to-login" aria-pressed="false">로그인</button>
+      </div>
+      <label id="name-row">닉네임 <small>한글 2~12자 또는 영문 3~16자, 숫자를 섞을 수 있습니다</small>
+        <input name="name" autocomplete="nickname" maxlength="16" required></label>
+      <label>이메일 <input name="email" type="email" autocomplete="email" required></label>
+      <label>비밀번호 <small id="password-rule">8자 이상</small>
+        <input name="password" type="password" autocomplete="new-password" minlength="8" maxlength="72" required></label>
+      <button id="go">가입하기</button>
+    </form>
+    <div id="mine" hidden>
+      <h2 id="my-name"></h2>
+      <dl><dt>최고 라운드</dt><dd class="best" id="best"></dd><dt>마지막 저장</dt><dd id="when"></dd></dl>
+      <button class="quiet" id="leave">로그아웃</button>
+    </div>
+    <p id="say" role="status"></p>
+  </section>
+</main>
+<script src="config.js"></script>
+<script>
+const $ = id => document.getElementById(id), form = $("door"), NAME = /^([가-힣0-9]{2,12}|[A-Za-z0-9]{3,16})$/;
+let joining = true;
+const say = (text, good) => { $("say").textContent = text; $("say").className = good ? "good" : ""; };
+async function call(path, body, token) {
+  let r;
+  try {
+    r = await fetch(SITE.url + path, { method: body ? "POST" : "GET", body: body && JSON.stringify(body),
+      headers: { apikey: SITE.key, "Content-Type": "application/json", ...(token && { Authorization: "Bearer " + token }) } });
+  } catch { throw { error_code: "offline" }; }
+  const text = await r.text();
+  let data = null;
+  try { data = text ? JSON.parse(text) : null; } catch {}
+  if (!r.ok) throw { status: r.status, ...data };
+  return data;
+}
+function words(e) {
+  if (e.error_code === "offline") return "서버에 연결할 수 없습니다. 인터넷을 확인하고 다시 해 주세요.";
+  if (e.status === 429) return "요청이 너무 많습니다. 잠시 뒤에 다시 해 주세요.";
+  return { user_already_exists: "이미 가입된 이메일입니다. 로그인해 주세요.", email_exists: "이미 가입된 이메일입니다. 로그인해 주세요.",
+    invalid_credentials: "이메일이나 비밀번호가 맞지 않습니다.", weak_password: "더 어려운 비밀번호를 써 주세요.",
+    email_address_invalid: "쓸 수 없는 이메일 주소입니다.", email_not_confirmed: "가입 확인 메일의 링크를 먼저 눌러 주세요." }[e.error_code] || "문제가 생겼습니다. 잠시 뒤에 다시 해 주세요.";
+}
+function mode(join) {
+  joining = join;
+  $("to-join").setAttribute("aria-pressed", join); $("to-login").setAttribute("aria-pressed", !join);
+  $("name-row").hidden = $("password-rule").hidden = !join;
+  form.name.disabled = !join;
+  form.elements.password.autocomplete = join ? "new-password" : "current-password";
+  form.elements.password.minLength = join ? 8 : 1;
+  $("go").textContent = join ? "가입하기" : "로그인";
+  say("");
+}
+// 로그인은 이 탭에만 남는다.
+function enter(s) { sessionStorage.member = JSON.stringify({ token: s.access_token, id: s.user.id }); return show(); }
+function leave() { sessionStorage.removeItem("member"); $("mine").hidden = true; form.hidden = false; }
+async function show() {
+  const s = JSON.parse(sessionStorage.member || "null");
+  if (!s) return;
+  try {
+    const [me] = await call(`/rest/v1/profiles?select=name,records(best,updated_at)&id=eq.${s.id}`, null, s.token);
+    if (!me) return leave();
+    const r = me.records;
+    $("my-name").textContent = me.name;
+    $("best").textContent = r ? r.best : "아직 없음";
+    $("when").textContent = r ? new Date(r.updated_at).toLocaleString("ko-KR", { dateStyle: "long", timeStyle: "short" }) : "게임에 로그인해서 한 판 해 보세요";
+    form.hidden = true; $("mine").hidden = false;
+  } catch (e) { if (e.status === 401) leave(); else say(words(e)); }
+}
+form.onsubmit = async ev => {
+  ev.preventDefault();
+  const name = form.elements.name.value.trim(), email = form.email.value.trim(), password = form.elements.password.value;
+  if (joining && (!NAME.test(name) || /^\d+$/.test(name))) return say("닉네임은 한글 2~12자 또는 영문 3~16자로 정해 주세요.");
+  $("go").disabled = true; say("");
+  try {
+    if (joining) {
+      if (await call("/rest/v1/rpc/name_taken", { wish: name })) return say("이미 있는 닉네임입니다.");
+      const s = await call("/auth/v1/signup", { email, password, data: { name } });
+      form.reset();
+      if (!s.access_token) { mode(false); return say("확인 메일을 보냈습니다. 메일의 링크를 누른 뒤 로그인해 주세요.", true); }
+      await enter(s);
+      say("가입했습니다. 이제 게임에서 로그인하세요.", true);
+    } else {
+      await enter(await call("/auth/v1/token?grant_type=password", { email, password }));
+      form.reset();
+    }
+  } catch (e) { say(words(e)); } finally { $("go").disabled = false; }
+};
+$("to-join").onclick = () => mode(true); $("to-login").onclick = () => mode(false);
+$("leave").onclick = () => { leave(); mode(false); };
+show();
+</script>
+</html>
