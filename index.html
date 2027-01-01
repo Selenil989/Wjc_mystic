@@ -20,7 +20,8 @@ ol { padding-left: 1.3rem; margin: 2rem 0 0; color: var(--dim) } li { margin: .4
 label { display: block; margin-bottom: 1rem; font-weight: 600 } label small { display: block; font-weight: 400; color: var(--dim) }
 input { width: 100%; margin-top: .3rem; padding: .7rem .8rem; font: inherit; color: var(--text); background: var(--bg); border: 1px solid #6d6551; border-radius: 4px }
 button { width: 100%; padding: .75rem 1rem; font: inherit; font-weight: 700; cursor: pointer; border: 0; border-radius: 4px; background: var(--torch); color: #1b1205 }
-button:disabled { opacity: .55; cursor: wait } button.quiet { background: none; color: var(--text); border: 1px solid #6d6551 }
+button:disabled { opacity: .55; cursor: wait } button.google { margin-top: .8rem; background: #fff; color: #1f1f1f } #game { margin-bottom: 1.5rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--line) } #game b { color: var(--torch); font-size: 1.2em }
+button.quiet { background: none; color: var(--text); border: 1px solid #6d6551 }
 :focus-visible { outline: 3px solid var(--torch); outline-offset: 2px }
 #say { min-height: 1.65em; margin: .9rem 0 0; color: var(--bad) } #say.good { color: var(--good) }
 dl { margin: 0 0 1.5rem } dt { color: var(--dim); font-size: .95rem } dd { margin: 0 0 1rem; font-size: 1.15rem } dd.best { font-size: 2.6rem; font-weight: 800; line-height: 1.2; color: var(--torch) }
@@ -33,7 +34,7 @@ dl { margin: 0 0 1.5rem } dt { color: var(--dim); font-size: .95rem } dd { margi
     <p>라운드마다 몰려오는 적을 깜빵 안에서 함께 막아내는 PC 멀티플레이 게임입니다.</p>
     <ol>
       <li>여기서 가입합니다.</li>
-      <li>게임을 켜고 같은 이메일과 비밀번호로 로그인합니다.</li>
+      <li>게임을 켜고 같은 계정으로 로그인합니다.</li>
       <li>기록이 계정에 남아서, 다음에 들어와도 이어집니다.</li>
     </ol>
   </section>
@@ -49,7 +50,20 @@ dl { margin: 0 0 1.5rem } dt { color: var(--dim); font-size: .95rem } dd { margi
       <label>비밀번호 <small id="password-rule">8자 이상</small>
         <input name="password" type="password" autocomplete="new-password" minlength="8" maxlength="72" required></label>
       <button id="go">가입하기</button>
+      <button type="button" class="google" id="google" hidden>구글 계정으로 계속하기</button>
     </form>
+    <form id="naming" hidden>
+      <h2>닉네임 정하기</h2>
+      <p>게임에서 보일 이름입니다.</p>
+      <label>닉네임 <small>한글 2~12자 또는 영문 3~16자, 숫자를 섞을 수 있습니다</small>
+        <input name="name" autocomplete="nickname" maxlength="16" required></label>
+      <button>이 이름으로 시작하기</button>
+    </form>
+    <div id="game" hidden>
+      <h2>게임에 로그인할까요?</h2>
+      <p>게임 화면의 확인 번호가 <b id="digits"></b>일 때만 누르세요. 다르거나 직접 게임을 켠 게 아니면 누르지 마세요.</p>
+      <button id="allow">게임에 로그인</button>
+    </div>
     <div id="mine" hidden>
       <h2 id="my-name"></h2>
       <dl><dt>최고 라운드</dt><dd class="best" id="best"></dd><dt>마지막 저장</dt><dd id="when"></dd></dl>
@@ -94,24 +108,28 @@ function mode(join) {
 }
 // 로그인은 이 탭에만 남는다.
 function enter(s) { sessionStorage.member = JSON.stringify({ token: s.access_token, id: s.user.id }); return show(); }
-function leave() { sessionStorage.removeItem("member"); $("mine").hidden = true; form.hidden = false; }
+function leave() { sessionStorage.removeItem("member"); $("mine").hidden = $("naming").hidden = $("game").hidden = true; form.hidden = false; }
+const badName = name => !NAME.test(name) || /^\d+$/.test(name) ? "닉네임은 한글 2~12자 또는 영문 3~16자로 정해 주세요." : "";
+// 게임이 연 창이면 주소 뒤에 번호가 있다. 구글에 다녀와도 남게 둔다.
+function asked() { const c = sessionStorage.game; $("game").hidden = !c; if (c) $("digits").textContent = c.slice(-4).toUpperCase(); }
 async function show() {
   const s = JSON.parse(sessionStorage.member || "null");
   if (!s) return;
   try {
     const [me] = await call(`/rest/v1/profiles?select=name,records(best,updated_at)&id=eq.${s.id}`, null, s.token);
-    if (!me) return leave();
+    form.hidden = true; $("naming").hidden = !!me;
+    if (!me) return;
     const r = me.records;
     $("my-name").textContent = me.name;
     $("best").textContent = r ? r.best : "아직 없음";
     $("when").textContent = r ? new Date(r.updated_at).toLocaleString("ko-KR", { dateStyle: "long", timeStyle: "short" }) : "게임에 로그인해서 한 판 해 보세요";
-    form.hidden = true; $("mine").hidden = false;
+    $("mine").hidden = false; asked();
   } catch (e) { if (e.status === 401) leave(); else say(words(e)); }
 }
 form.onsubmit = async ev => {
   ev.preventDefault();
   const name = form.elements.name.value.trim(), email = form.email.value.trim(), password = form.elements.password.value;
-  if (joining && (!NAME.test(name) || /^\d+$/.test(name))) return say("닉네임은 한글 2~12자 또는 영문 3~16자로 정해 주세요.");
+  if (joining && badName(name)) return say(badName(name));
   $("go").disabled = true; say("");
   try {
     if (joining) {
@@ -129,6 +147,37 @@ form.onsubmit = async ev => {
 };
 $("to-join").onclick = () => mode(true); $("to-login").onclick = () => mode(false);
 $("leave").onclick = () => { leave(); mode(false); };
-show();
+$("naming").onsubmit = async ev => {
+  ev.preventDefault();
+  const s = JSON.parse(sessionStorage.member), name = ev.target.elements.name.value.trim();
+  if (badName(name)) return say(badName(name));
+  const go = ev.target.querySelector("button");
+  go.disabled = true; say("");
+  try { await call("/rest/v1/profiles", { id: s.id, name }, s.token); await show(); }
+  catch (e) { if (e.status === 401) leave(); say(e.status === 409 ? "이미 있는 닉네임입니다." : words(e)); } finally { go.disabled = false; }
+};
+$("allow").onclick = async () => {
+  $("allow").disabled = true; say("");
+  try {
+    await call("/functions/v1/game-login", { code: sessionStorage.game }, JSON.parse(sessionStorage.member).token);
+    sessionStorage.removeItem("game"); asked();
+    say("됐습니다. 게임으로 돌아가세요.", true);
+  } catch (e) { if (e.status === 401) leave(); say(words(e)); } finally { $("allow").disabled = false; }
+};
+$("google").onclick = () => location.assign(`${SITE.url}/auth/v1/authorize?provider=google&redirect_to=${encodeURIComponent(location.origin + location.pathname)}`);
+call("/auth/v1/settings").then(s => { $("google").hidden = !s.external.google; }, () => {});
+
+async function arrive() {
+  const back = new URLSearchParams(location.hash.slice(1));
+  if (location.hash) history.replaceState(null, "", location.pathname);
+  if (/^[0-9a-f]{64}$/.test(back.get("game") || "")) { sessionStorage.game = back.get("game"); mode(false); say("로그인하면 게임으로 이어집니다.", true); }
+  if (back.get("error")) say("구글 로그인을 마치지 못했습니다. 다시 해 주세요.");
+  const token = back.get("access_token");
+  if (token) try { return await enter({ access_token: token, user: await call("/auth/v1/user", null, token) }); } catch (e) { say(words(e)); }
+  await show();
+}
+// 이미 열린 이 창으로 게임이 다시 부를 수도 있다.
+addEventListener("hashchange", arrive);
+arrive();
 </script>
 </html>
