@@ -20,14 +20,18 @@ ol { padding-left: 1.3rem; margin: 2rem 0 0; color: var(--dim) } li { margin: .4
 label { display: block; margin-bottom: 1rem; font-weight: 600 } label small { display: block; font-weight: 400; color: var(--dim) }
 input { width: 100%; margin-top: .3rem; padding: .7rem .8rem; font: inherit; color: var(--text); background: var(--bg); border: 1px solid #6d6551; border-radius: 4px }
 button { width: 100%; padding: .75rem 1rem; font: inherit; font-weight: 700; cursor: pointer; border: 0; border-radius: 4px; background: var(--torch); color: #1b1205 }
-button:disabled { opacity: .55; cursor: wait } button.google { margin-top: .8rem; background: #fff; color: #1f1f1f } #game { margin-bottom: 1.5rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--line) } #game b { color: var(--torch); font-size: 1.2em }
+button:disabled { opacity: .55; cursor: wait } #download:disabled { cursor: default } button.google { margin-top: .8rem; background: #fff; color: #1f1f1f } #game { margin-bottom: 1.5rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--line) } #game b { color: var(--torch); font-size: 1.2em }
 button.quiet { background: none; color: var(--text); border: 1px solid #6d6551 }
 :focus-visible { outline: 3px solid var(--torch); outline-offset: 2px }
 #say { min-height: 1.65em; margin: .9rem 0 0; color: var(--bad) } #say.good { color: var(--good) }
 dl { margin: 0 0 1.5rem } dt { color: var(--dim); font-size: .95rem } dd { margin: 0 0 1rem; font-size: 1.15rem } dd.best { font-size: 2.6rem; font-weight: 800; line-height: 1.2; color: var(--torch) }
-#ranking { grid-column: 1 / -1 } table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums }
+table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums }
 th, td { padding: .6rem .5rem; text-align: right; border-bottom: 1px solid var(--line) } th { color: var(--dim); font-size: .95rem; font-weight: 400 } th:nth-child(2), td:nth-child(2) { text-align: left; width: 50% } th:first-child, td:first-child { text-align: left; white-space: nowrap }
 tr.me td { color: var(--torch); font-weight: 700 }
+#get { margin-top: 2rem; max-width: 24rem } #get p { margin: .7rem 0 .4rem; font-size: .95rem } a { color: var(--torch) }
+#guide, #ranking { grid-column: 1 / -1 } #guide h3 { margin: 2.2rem 0 .6rem; font-size: 1.1rem } #guide p, #guide li { max-width: 44rem } #guide ol, #guide ul { margin: 0 0 1rem; padding-left: 1.3rem; color: var(--dim) } #guide b { color: var(--text) }
+.keys { display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: 0 2.5rem; margin: 0 0 1rem } .keys div { display: flex; gap: 1rem; align-items: baseline; padding: .5rem 0; border-bottom: 1px solid var(--line) } .keys dt { flex: 0 0 8.5rem; color: var(--text) } .keys dd { margin: 0; font-size: 1rem; color: var(--dim) }
+kbd { display: inline-block; min-width: 1.8em; padding: 0 .4em; text-align: center; font: inherit; font-size: .88em; color: var(--text); background: var(--slab); border: 1px solid #6d6551; border-radius: 4px }
 [hidden] { display: none !important }
 @media (max-width: 48rem) { main { grid-template-columns: 1fr } }
 </style>
@@ -37,9 +41,15 @@ tr.me td { color: var(--torch); font-weight: 700 }
     <p>라운드마다 몰려오는 적을 깜빵 안에서 함께 막아내는 PC 멀티플레이 게임입니다.</p>
     <ol>
       <li>여기서 가입합니다.</li>
+      <li>로그인하고 게임을 내려받습니다.</li>
       <li>게임을 켜고 같은 계정으로 로그인합니다.</li>
       <li>기록이 계정에 남아서, 다음에 들어와도 이어집니다.</li>
     </ol>
+    <div id="get">
+      <button id="download" disabled>다운로드 준비 중</button>
+      <p id="about-file" role="status">윈도우 10, 11용 게임을 준비하고 있습니다. 준비되면 로그인한 회원이 받을 수 있습니다.</p>
+      <a href="#guide">게임 안내 보기</a>
+    </div>
   </section>
   <section class="slab">
     <form id="door">
@@ -73,6 +83,70 @@ tr.me td { color: var(--torch); font-weight: 700 }
       <button class="quiet" id="leave">로그아웃</button>
     </div>
     <p id="say" role="status"></p>
+  </section>
+  <section id="guide">
+    <h2>게임 안내</h2>
+    <p>한 방에 최대 16명이 들어가 50라운드까지 버팁니다. 적을 막고, 쉬는 시간에 상인에게서 카드와 장비를 골라 강해지세요.</p>
+
+    <h3>설치와 시작</h3>
+    <ol>
+      <li>위에서 로그인하고 게임을 내려받아 압축을 풉니다. 압축 파일 안에서 바로 실행하면 켜지지 않을 수 있습니다.</li>
+      <li>푼 폴더에 든 "읽어주세요" 파일을 보고 게임을 켭니다. 윈도우가 막으면 "추가 정보", "실행"을 차례로 누르세요.</li>
+      <li>로그인 창에 홈페이지의 이메일과 비밀번호를 넣습니다. 구글로 가입했다면 "구글 계정으로 로그인"을 누르고, 열린 인터넷 창의 확인 번호가 게임과 같을 때 허락하세요.</li>
+      <li>첫 라운드 전에 "영웅 선택"에서 영웅을 고릅니다. 라운드가 시작되면 그 판이 끝날 때까지 바꿀 수 없습니다.</li>
+    </ol>
+    <p>손님으로도 해 볼 수 있지만, 손님의 기록은 저장되지 않습니다.</p>
+
+    <h3>조작</h3>
+    <dl class="keys">
+      <div><dt><kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd></dt><dd>이동</dd></div>
+      <div><dt>마우스</dt><dd>조준</dd></div>
+      <div><dt>왼쪽 클릭</dt><dd>공격. 누르고 있으면 계속 공격</dd></div>
+      <div><dt>오른쪽 클릭</dt><dd>W 스킬</dd></div>
+      <div><dt><kbd>Q</kbd> <kbd>E</kbd> <kbd>R</kbd> <kbd>F</kbd></dt><dd>스킬</dd></div>
+      <div><dt><kbd>Space</kbd></dt><dd>점프</dd></div>
+      <div><dt><kbd>G</kbd></dt><dd>카드의 특수 스킬</dd></div>
+      <div><dt><kbd>1</kbd> ~ <kbd>6</kbd></dt><dd>장비 사용</dd></div>
+      <div><dt><kbd>B</kbd></dt><dd>상인 창</dd></div>
+      <div><dt><kbd>Tab</kbd></dt><dd>내 정보, 랭킹, 칭호</dd></div>
+      <div><dt><kbd>T</kbd></dt><dd>누른 채 마우스를 움직였다 떼면 이모티콘</dd></div>
+      <div><dt><kbd>Z</kbd> <kbd>X</kbd> <kbd>C</kbd> <kbd>V</kbd></dt><dd>장난 소리와 영웅 대사</dd></div>
+      <div><dt><kbd>Enter</kbd></dt><dd>같은 방 사람들과 대화</dd></div>
+    </dl>
+    <p>키와 프레임 제한은 게임 안 설정에서 바꿀 수 있습니다.</p>
+
+    <h3>라운드</h3>
+    <ul>
+      <li>남은 적을 모두 쓰러뜨리면 라운드가 끝나고 1분 동안 쉽니다. 모두가 가운데 표시 위에 서면 바로 다음 라운드가 시작됩니다.</li>
+      <li>라운드가 끝날 때마다 골드와 목재를 받습니다. 보스 라운드는 더 많이 줍니다.</li>
+      <li>쓰러져도 라운드가 끝나면 살아나지만 골드를 조금 잃습니다. 모두 쓰러지면 카드와 장비를 잃고 1라운드부터 다시 합니다.</li>
+      <li>사람이 많을수록 적도 많아지고 강해집니다.</li>
+    </ul>
+
+    <h3>상인</h3>
+    <ul>
+      <li><b>카드 상인</b>: 한 번 올 때 카드 한 장을 무료로 고릅니다.</li>
+      <li><b>스킬 상인</b>: 스킬 하나를 한 단계 무료로 올려 줍니다.</li>
+      <li><b>장비 상인</b>: 골드로 무기, 갑옷, 신발, 장신구를 삽니다. 장신구만 세 개까지 낄 수 있습니다.</li>
+      <li><b>이계 상인, 음식 상인</b>: 10라운드쯤부터 나타납니다.</li>
+    </ul>
+    <p>마음에 드는 것이 없으면 목재로 리롤해 물건을 바꿉니다. 다음에 올 상인은 투표로 정하고, 투표하지 않으면 골드를 조금 더 받습니다.</p>
+
+    <h3>카드</h3>
+    <ul>
+      <li>카드는 대부분 갖고만 있어도 효과가 납니다. 몇 장은 <kbd>G</kbd>로 쓰는 특수 스킬이 있습니다.</li>
+      <li>함께 있을 때 더 강해지는 카드가 있으니, 가진 카드와 어울리는 것을 고르세요.</li>
+      <li>들 수 있는 카드는 3장으로 시작해 라운드가 오르면 늘어납니다.</li>
+    </ul>
+
+    <h3>보스</h3>
+    <ul>
+      <li>5라운드마다 보스가 나오고, 50라운드의 보스를 잡으면 클리어입니다.</li>
+      <li>빨간 바닥 표시에서는 밖으로 나가고, 바닥을 타고 오는 <b>파란 충격파</b>는 <kbd>Space</kbd>로 뛰어 피하세요.</li>
+    </ul>
+
+    <h3>연결이 끊겼을 때</h3>
+    <p>게임을 다시 켜고 같은 계정으로 들어오세요. 5분 동안 자리와 카드, 장비를 지켜 줍니다.</p>
   </section>
   <section id="ranking">
     <h2>랭킹</h2>
@@ -118,8 +192,24 @@ function mode(join) {
   say("");
 }
 // 로그인은 이 탭에만 남는다.
+let file = null;
+const member = () => JSON.parse(sessionStorage.member || "null");
+function offer() {
+  if (!file?.ready) return;
+  $("download").disabled = false;
+  $("download").textContent = $("mine").hidden ? "로그인하고 다운로드" : "게임 다운로드";
+  const mb = file.size / 1048576;
+  $("about-file").textContent = `윈도우 10, 11용, ${mb < 1024 ? Math.ceil(mb) + "MB" : (mb / 1024).toFixed(1) + "GB"}, ${new Date(file.at).toLocaleDateString("ko-KR")} 판`;
+}
+$("download").onclick = async () => {
+  if ($("mine").hidden) { if (!form.hidden) { mode(false); form.email.focus(); } return say("로그인하면 게임을 받을 수 있습니다.", true); }
+  $("download").disabled = true;
+  try { location.assign((await call("/functions/v1/game-download", {}, member().token)).url); }
+  catch (e) { if (e.status === 401) { leave(); mode(false); say("다시 로그인하면 게임을 받을 수 있습니다."); } else $("about-file").textContent = words(e); }
+  finally { $("download").disabled = false; }
+};
 function enter(s) { sessionStorage.member = JSON.stringify({ token: s.access_token, id: s.user.id }); return show(); }
-function leave() { sessionStorage.removeItem("member"); $("mine").hidden = $("naming").hidden = $("game").hidden = true; form.hidden = false; mark(); }
+function leave() { sessionStorage.removeItem("member"); $("mine").hidden = $("naming").hidden = $("game").hidden = true; form.hidden = false; mark(); offer(); }
 // 내 줄은 로그인하면 색이 바뀐다.
 function mark() { for (const tr of $("places").rows) tr.className = !$("mine").hidden && tr.cells[1].textContent === $("my-name").textContent ? "me" : ""; }
 async function ranking() {
@@ -144,7 +234,7 @@ async function show() {
     $("clears").textContent = (r ? r.clears : 0) + "회";
     $("best").textContent = r ? r.best : "아직 없음";
     $("when").textContent = r ? new Date(r.updated_at).toLocaleString("ko-KR", { dateStyle: "long", timeStyle: "short" }) : "게임에 로그인해서 한 판 해 보세요";
-    $("mine").hidden = false; asked(); mark();
+    $("mine").hidden = false; asked(); mark(); offer();
   } catch (e) { if (e.status === 401) leave(); else say(words(e)); }
 }
 form.onsubmit = async ev => {
@@ -201,5 +291,6 @@ async function arrive() {
 addEventListener("hashchange", arrive);
 arrive();
 ranking();
+call("/functions/v1/game-download").then(f => { file = f; offer(); }, () => {});
 </script>
 </html>
