@@ -339,7 +339,7 @@ async function members() {
 }
 async function reports() {
   try {
-    const which = $("which").value, [all, fresh, unsure] = await Promise.all([which, "new", "unsure"].map(which => rpc("bug_list", { which })));
+    const which = $("which").value, [all, fresh, unsure, notes] = await Promise.all([...[which, "new", "unsure"].map(which => rpc("bug_list", { which })), rpc("bug_notes", {})]), said = new Map(notes.map(n => [n.report, n]));
     if (which !== $("which").value) return;
     $("which").options[1].textContent = `검수 전 (${fresh.length})`; $("which").options[2].textContent = `확인 필요 (${unsure.length})`;
     $("admin-say").textContent = `${all.length ? `${all.length}건` : "제보가 없습니다."} (검수 전 ${fresh.length}건, 확인 필요 ${unsure.length}건)`;
@@ -349,7 +349,7 @@ async function reports() {
       return el("li", null,
         el("small", `${b.name}, ${time(b.at)}, 회원 번호 ${b.who}`), el("p", b.body),
         el("p", null, el("b", VERDICTS[b.verdict]), by ? ` (${by})` : ""),
-        ...(b.claude_says ? [el("p", null, el("b", "클로드 검수: "), `${OPINIONS[b.claude_says]}. ${b.claude_note}`)] : []),
+        ...(said.has(b.id) ? [el("p", null, el("b", "클로드 검수: "), `${OPINIONS[said.get(b.id).says]}. ${said.get(b.id).note}`)] : []),
         el("details", null, el("summary", "게임 상태"), el("pre", JSON.stringify(b.state, null, 1))), ...(b.has_log || b.has_shot ? [before(b.id)] : []),
         el("label", null, "판정 이유 (안 써도 됩니다)", why),
         ...Object.keys(VERDICTS).filter(v => v !== b.verdict).map(v => { const k = el("button", v === "new" ? "다시 검수" : VERDICTS[v]); k.className = "quiet small"; k.onclick = () => judge(k, b.id, v, why.value); return k; }));
