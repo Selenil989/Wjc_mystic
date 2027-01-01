@@ -92,7 +92,11 @@ tbody tr.me td { background: var(--cyan); color: var(--ink) }
 #event-body, #reports p { white-space: pre-wrap } #event-lists { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 1.5rem 3rem; margin-top: 2rem } #event h3 { margin: 0 0 .5rem; padding-bottom: .5rem; border-bottom: 2px solid var(--cyan); font-size: 1.15rem } #event ol { margin: 0; padding: 0; list-style: none } #event li { padding: .5rem 0; border-bottom: 1px solid #4a4d75 }
 #reports { list-style: none; padding: 0; margin: 0 auto 1.5rem } #reports li { padding: 1.1rem 0; border-bottom: 1px solid var(--line) } #reports small { color: var(--dim); font-size: .95rem } #reports p { margin: .3rem 0 .6rem; color: var(--text); max-width: 52rem } #reports pre { white-space: pre-wrap; color: var(--dim); font-size: .85rem } #reports summary { padding: .4rem 0; cursor: pointer }
 #admin button { display: inline-block } #sure { margin-top: 1.5rem; padding: 1.25rem; border: 2px solid var(--gold) } #sure b { color: var(--gold) }
-footer { padding: 2rem var(--side) 3rem; color: var(--dim); font-size: .95rem } footer p { max-width: var(--wide); margin: auto }
+footer { padding: 2rem var(--side) 3rem; color: var(--dim); font-size: .95rem } footer p { max-width: var(--wide); margin: 0 auto .5rem }
+
+/* 개인정보처리방침 같은 글 한 장 */
+.doc { max-width: 46rem; margin: clamp(0rem, 5vw, 4rem) auto; padding: clamp(2rem, 6vw, 4rem) clamp(1.25rem, 6vw, 4rem); background: var(--paper); clip-path: polygon(0 0, calc(100% - 2rem) 0, 100% 2rem, 100% 100%, 0 100%) }
+.doc h1 { width: auto; margin: 0 0 1.5rem; font-size: clamp(1.9rem, 5vw, 2.8rem); line-height: 1.2; color: var(--ink); -webkit-text-stroke: 0 } .doc h2 { margin: 2.25rem 0 .6rem; font: 800 1.25rem/1.4 Body, sans-serif } .doc ul { margin: 0; padding-left: 1.3rem } .doc li { margin: .4rem 0 } .doc p, .doc li { color: var(--ink) }
 
 @media (max-width: 60rem) {
   .stage { grid-template-columns: minmax(0, 1fr) } .window { width: 100%; max-width: 31rem } .steps { grid-template-columns: 1fr 1fr } .topic { grid-template-columns: minmax(0, 1fr) }
