@@ -60,6 +60,15 @@
       <h2 id="my-name"></h2>
       <dl><div><dt>클리어 횟수</dt><dd id="clears"></dd></div><div><dt>최고 라운드</dt><dd id="best"></dd></div><div><dt>마지막 저장</dt><dd id="when"></dd></div></dl>
       <p id="waiting" hidden>게임 다운로드는 운영자의 허가를 기다리는 중입니다.</p>
+      <details id="rename">
+        <summary>닉네임 바꾸기</summary>
+        <form id="renaming">
+          <p>게임에서는 다음에 접속할 때부터 새 이름으로 보입니다. 켜 둔 게임은 껐다가 다시 켜 주세요. 하던 판으로 돌아가면 그동안은 옛 이름으로 보일 수 있습니다. 기록, 칭호, 다운로드 허가는 그대로 이어집니다.</p>
+          <label>새 닉네임 <small>한글 2~12자 또는 영문 3~16자, 숫자를 섞을 수 있습니다</small>
+            <input name="name" autocomplete="off" maxlength="16" required></label>
+          <button>바꾸기</button>
+        </form>
+      </details>
       <button class="quiet" id="leave">로그아웃</button>
     </div>
     <p id="say" role="status"></p>
@@ -223,10 +232,10 @@
 const $ = id => document.getElementById(id), form = $("door"), NAME = /^([가-힣0-9]{2,12}|[A-Za-z0-9]{3,16})$/;
 let joining = true;
 const say = (text, good) => { $("say").textContent = text; $("say").className = good ? "good" : ""; };
-async function call(path, body, token) {
+async function call(path, body, token, method = body ? "POST" : "GET") {
   let r;
   try {
-    r = await fetch(SITE.url + path, { method: body ? "POST" : "GET", body: body && JSON.stringify(body),
+    r = await fetch(SITE.url + path, { method, body: body && JSON.stringify(body),
       headers: { apikey: SITE.key, "Content-Type": "application/json", ...(token && { Authorization: "Bearer " + token }) } });
   } catch { throw { error_code: "offline" }; }
   const text = await r.text();
@@ -276,7 +285,7 @@ $("download").onclick = async () => {
   if (refused) { approved = false; offer(); }
 };
 function enter(s) { sessionStorage.member = JSON.stringify({ token: s.access_token, id: s.user.id }); return show(); }
-function leave() { sessionStorage.removeItem("member"); $("mine").hidden = $("naming").hidden = $("game").hidden = true; $("admin").hidden = $("sure").hidden = true; $("reports").replaceChildren(); $("members").replaceChildren(); approved = false; form.hidden = false; mark(); offer(); }
+function leave() { sessionStorage.removeItem("member"); $("mine").hidden = $("naming").hidden = $("game").hidden = true; $("admin").hidden = $("sure").hidden = true; $("reports").replaceChildren(); $("members").replaceChildren(); approved = false; $("renaming").reset(); $("rename").open = false; form.hidden = false; mark(); offer(); }
 // 내 줄은 로그인하면 색이 바뀐다.
 function mark() { for (const tr of $("places").rows) tr.className = !$("mine").hidden && tr.cells[1].textContent === $("my-name").textContent ? "me" : ""; }
 async function ranking() {
@@ -391,6 +400,7 @@ $("close-now").onclick = async () => {
   try { showEvent(await rpc("close_event", {})); $("sure").hidden = true; $("admin-say").textContent = "이벤트를 마감하고 지명권을 줬습니다."; }
   catch (e) { $("admin-say").textContent = adminWords(e); } finally { $("close-now").disabled = false; }
 };
+const TAKEN = "이미 있거나 쓸 수 없는 닉네임입니다.";
 const badName = name => !NAME.test(name) || /^\d+$/.test(name) ? "닉네임은 한글 2~12자 또는 영문 3~16자로 정해 주세요." : "";
 // 게임이 연 창이면 주소 뒤에 번호가 있다. 구글에 다녀와도 남게 둔다.
 function asked() { const c = sessionStorage.game; $("game").hidden = !c; if (c) $("digits").textContent = c.slice(-4).toUpperCase(); }
@@ -419,7 +429,7 @@ form.onsubmit = async ev => {
   $("go").disabled = true; say("");
   try {
     if (joining) {
-      if (await call("/rest/v1/rpc/name_taken", { wish: name })) return say("이미 있는 닉네임입니다.");
+      if (await call("/rest/v1/rpc/name_taken", { wish: name })) return say(TAKEN);
       const s = await call("/auth/v1/signup", { email, password, data: { name } });
       form.reset();
       if (!s.access_token) { mode(false); return say("확인 메일을 보냈습니다. 메일의 링크를 누른 뒤 로그인해 주세요.", true); }
@@ -440,7 +450,19 @@ $("naming").onsubmit = async ev => {
   const go = ev.target.querySelector("button");
   go.disabled = true; say("");
   try { await call("/rest/v1/profiles", { id: s.id, name }, s.token); await show(); }
-  catch (e) { if (e.status === 401) leave(); say(e.status === 409 ? "이미 있는 닉네임입니다." : words(e)); } finally { go.disabled = false; }
+  catch (e) { if (e.status === 401) leave(); say(e.status === 409 ? TAKEN : words(e)); } finally { go.disabled = false; }
+};
+$("renaming").onsubmit = async ev => {
+  ev.preventDefault();
+  const s = JSON.parse(sessionStorage.member), name = ev.target.elements.name.value.trim();
+  if (badName(name)) return say(badName(name));
+  const go = ev.target.querySelector("button");
+  go.disabled = true; say("");
+  try {
+    await call("/rest/v1/profiles?id=eq." + s.id, { name }, s.token, "PATCH");
+    ev.target.reset(); $("rename").open = false;
+    $("my-name").textContent = name; say("닉네임을 바꿨습니다. 게임에서는 다음에 접속할 때부터 보입니다.", true); ranking(); loadEvent();
+  } catch (e) { if (e.status === 401) leave(); say(e.status === 409 ? TAKEN : words(e)); } finally { go.disabled = false; }
 };
 $("allow").onclick = async () => {
   $("allow").disabled = true; say("");
