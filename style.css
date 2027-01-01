@@ -1,0 +1,103 @@
+/* 색과 글꼴은 게임 화면(ui.blood)과 같다. */
+@font-face { font-family: Gasoek; src: url(fonts/gasoek.woff2) format("woff2"); font-display: swap }
+@font-face { font-family: Body; src: url(fonts/body.woff2) format("woff2"); font-weight: 45 920; font-display: swap }
+:root { --ink: #15162b; --ink2: #2b2d4a; --paper: #f4f5fa; --well: #e3e6f2; --rim: #c9cde0; --cyan: #4fe3e0; --gold: #ffc96b; --violet: #c77dff;
+  --on-ink: #f4f5fa; --dim-ink: #b9bdd8; --dim-paper: #565a7d; --bad: #c42339; --good: #12704a;
+  --text: var(--on-ink); --dim: var(--dim-ink); --line: #3d4066; --field: var(--ink); --edge: #7b80ab; --focus: var(--cyan); --wide: 74rem; --side: clamp(1.25rem, 5vw, 4rem) }
+* { box-sizing: border-box }
+html { scroll-behavior: smooth; scroll-padding-top: 1rem; background: var(--ink) }
+body { margin: 0; overflow-x: hidden; color: var(--text); background: var(--ink); font: 500 1.0625rem/1.7 Body, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; word-break: keep-all; overflow-wrap: anywhere }
+h1, h2 { font-family: Gasoek, Body, sans-serif; font-weight: 400; line-height: 1.15; margin: 0 }
+p { margin: 0 0 1rem; color: var(--dim); max-width: 38rem }
+a { color: inherit; text-underline-offset: .25em; text-decoration-color: var(--cyan); text-decoration-thickness: 2px }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px }
+[hidden] { display: none !important }
+.paper { --text: var(--ink); --dim: var(--dim-paper); --line: var(--rim); --field: #fff; --edge: #7a7ea0; --focus: #6d28b8; color: var(--text) }
+
+/* 단추: 옆으로 기운 조각. 가리키면 왼쪽에서 다른 조각이 밀려 들어온다. */
+button { position: relative; isolation: isolate; width: 100%; min-height: 3.1rem; padding: .7rem 1.6rem; border: 0; background: none; color: var(--ink); font: inherit; font-weight: 750; cursor: pointer; --face: var(--cyan); --slip: var(--gold) }
+button::before, button::after { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--face); clip-path: polygon(.7rem 0, 100% 0, calc(100% - .7rem) 100%, 0 100%) }
+button::after { background: var(--slip); clip-path: polygon(.7rem 0, .7rem 0, 0 100%, 0 100%); transition: clip-path .18s ease-out }
+button:hover:enabled::after, button:focus-visible::after { clip-path: polygon(.7rem 0, 2.4rem 0, 1.3rem 100%, 0 100%) }
+button:active:enabled { transform: translateY(2px) }
+button:disabled { cursor: wait; --face: var(--rim); color: #4a4e70 }
+button.quiet { --face: var(--edge); --slip: var(--cyan); color: var(--text) }
+button.quiet::before { background: linear-gradient(var(--edge), var(--edge)) 0 0 / 100% 2px no-repeat, linear-gradient(var(--edge), var(--edge)) 0 100% / 100% 2px no-repeat, color-mix(in srgb, var(--edge) 18%, transparent) }
+button.small { width: auto; min-height: 2.75rem; padding: .4rem 1.3rem; margin: .5rem .4rem 0 0 }
+
+/* 첫 화면 */
+.hero { position: relative; isolation: isolate; padding: 0 var(--side) clamp(3rem, 7vw, 5.5rem) }
+.glass { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0 }
+.top { max-width: var(--wide); margin: auto; padding: 1.1rem 0; display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; font-weight: 750 }
+.top a { text-decoration: none; padding: .5rem 1.2rem; background: var(--ink); clip-path: polygon(.6rem 0, 100% 0, calc(100% - .6rem) 100%, 0 100%) } .top a:hover, .top a:focus-visible { background: var(--cyan); color: var(--ink); outline: 0 }
+.top a:first-child { font-weight: 850; margin-right: auto }
+body:not(:has(#event:not([hidden]))) .to-event { display: none }
+.stage { max-width: var(--wide); margin: auto; padding-top: clamp(1.5rem, 5vw, 4.5rem); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 25.5rem); gap: 3rem clamp(2rem, 6vw, 5.5rem); align-items: start }
+h1 { position: relative; width: max-content; font-size: clamp(4.4rem, 11.6vw, 10.2rem); line-height: .98; margin: clamp(0rem, 6vw, 5.5rem) 0 1.4rem -.04em; color: #fff; -webkit-text-stroke: .13em var(--ink); paint-order: stroke fill; stroke-linejoin: round }
+/* 제목도 금이 간다: 같은 글자를 네 조각으로 잘라 조금씩 어긋나게 둔다. */
+h1 span { display: block; padding: .08em; margin: -.08em; transform: translate(var(--x), var(--y)) rotate(var(--r)); animation: crack .5s .12s cubic-bezier(.1, .9, .2, 1) backwards }
+h1 span + span { position: absolute; inset: 0 }
+h1 span:nth-child(1) { --x: -.03em; --y: .01em; --r: -1.5deg; clip-path: polygon(-5% -10%, 36% -10%, 33.5% 47%, -5% 56%) }
+h1 span:nth-child(2) { --x: .02em; --y: -.03em; --r: .9deg; clip-path: polygon(36% -10%, 110% -10%, 110% 30%, 33.5% 47%) }
+h1 span:nth-child(3) { --x: .025em; --y: .015em; --r: -.4deg; clip-path: polygon(33.5% 47%, 110% 30%, 110% 110%, 35% 110%) }
+h1 span:nth-child(4) { --x: -.03em; --y: .03em; --r: 1.2deg; clip-path: polygon(-5% 56%, 33.5% 47%, 35% 110%, -5% 110%) }
+@keyframes crack { from { transform: none } }
+.lead { font-size: 1.2rem; line-height: 1.6; color: var(--on-ink); max-width: 27rem; margin-bottom: 1.75rem }
+#get { max-width: 25rem } #get p { margin: .9rem 0 .5rem; font-size: 1rem }
+#download { min-height: 4rem; font-size: 1.3rem; font-weight: 850; --face: var(--gold); --slip: var(--cyan) }
+#download:disabled { cursor: default; --face: #454970; color: #fff }
+
+/* 창: 게임의 창과 같은 종이색, 남색 띠, 뒤로 삐져나온 조각 둘 */
+.window { position: relative; isolation: isolate; padding: 0 1.6rem 1.25rem }
+.window::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--paper); clip-path: polygon(0 0, calc(100% - 1.5rem) 0, 100% 1.5rem, 100% 100%, 0 100%) }
+.window::after { content: ""; position: absolute; inset: -.8rem; z-index: -2; background: linear-gradient(90deg, var(--gold) 50%, var(--cyan) 50%); clip-path: polygon(0 1.9rem, 3.6rem 0, 9rem 1.2rem, 50% 50%, 100% calc(100% - 5rem), calc(100% - .4rem) 100%, calc(100% - 7rem) calc(100% - .5rem), 50% 50%, .9rem 6rem) }
+.window .tabs, .window h2 { margin: 0 -1.6rem 1.4rem; background: var(--ink); color: #fff; clip-path: polygon(0 0, calc(100% - 1.5rem) 0, 100% 1.5rem, 100% calc(100% - .4rem), 0 100%) }
+.window h2 { font-size: 1.5rem; padding: 1rem 2.5rem 1.15rem 1.6rem }
+.tabs { display: flex; padding: .7rem 2rem .4rem 1rem; gap: .25rem }
+.tabs button { --face: transparent; --slip: var(--cyan); --focus: var(--gold); color: #fff; font-size: 1.15rem; font-weight: 800; padding-inline: 1rem } .tabs button:focus-visible { outline-offset: -3px }
+.tabs button[aria-pressed=true] { --face: var(--paper); color: var(--ink) }
+label { display: block; margin-bottom: 1.1rem; font-weight: 750 } label small { display: block; font-size: .9rem; font-weight: 500; color: var(--dim) }
+input, select { font: inherit; color: var(--text); background: var(--field); border: 2px solid var(--edge); border-radius: 0 }
+input { display: block; width: 100%; margin-top: .35rem; padding: .65rem .8rem } input:focus-visible { outline-offset: 0; border-color: var(--ink) }
+select { min-height: 2.75rem; padding: .3rem .6rem; margin-left: .5rem }
+button.google { margin-top: .7rem; --face: linear-gradient(var(--ink), var(--ink)) 0 0 / 100% 2px no-repeat, linear-gradient(var(--ink), var(--ink)) 0 100% / 100% 2px no-repeat, #fff }
+#game { margin-bottom: 1.75rem } #game b { font: 400 1.5em/1 Gasoek, Body, sans-serif; color: var(--ink); background: var(--gold); padding: .1em .35em }
+#say { min-height: 1.7em; margin: .9rem 0 0; font-weight: 650; color: var(--bad) } #say.good { color: var(--good) }
+#mine dl { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem 1rem; margin: 0 0 1.5rem } #mine dl div:last-child { grid-column: 1 / -1 }
+#mine dt { color: var(--dim); font-size: .95rem } #mine dd { margin: 0; font-weight: 650 } #clears, #best { font: 400 2.5rem/1.2 Gasoek, Body, sans-serif } #best { white-space: nowrap; font-size: clamp(1.5rem, 6vw, 2.5rem); line-height: 3rem }
+
+/* 시작하는 순서 */
+.steps { max-width: var(--wide); margin: clamp(3rem, 7vw, 5.5rem) auto 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem 1.5rem; counter-reset: n }
+.steps li { counter-increment: n; display: flex; gap: .9rem; align-items: start; background: var(--ink2); padding: 1rem 1.1rem; clip-path: polygon(0 0, calc(100% - 1rem) 0, 100% 1rem, 100% 100%, 0 100%) } .steps li::before { content: counter(n); font: 400 2rem/1.15 Gasoek, Body, sans-serif; color: var(--cyan) }
+
+/* 아래 구역 */
+.band { padding: clamp(3.5rem, 8vw, 6.5rem) var(--side) } .band > * { max-width: var(--wide); margin-inline: auto }
+.band > h2 { font-size: clamp(2.2rem, 5vw, 3.6rem); margin-bottom: 1.25rem }
+#guide { background: var(--paper); padding-block: clamp(5rem, 11vw, 9rem); clip-path: polygon(0 2.5rem, 38% 0, 61% 3.2rem, 100% .8rem, 100% calc(100% - 3rem), 72% 100%, 31% calc(100% - 2.6rem), 0 calc(100% - .4rem)) }
+#guide > p { font-size: 1.2rem; max-width: var(--wide) } #guide > p span { display: block; max-width: 40rem }
+.topic { display: grid; grid-template-columns: 15rem minmax(0, 1fr); gap: 0 3rem; padding: 2rem 0; border-top: 2px solid var(--ink) } .topic:first-of-type { margin-top: 2.5rem }
+.topic h3 { margin: 0 0 .75rem; font-size: 1.35rem; font-weight: 800; line-height: 1.4 }
+.topic ol, .topic ul { margin: 0 0 1rem; padding-left: 1.3rem; max-width: 42rem } .topic li { margin: .5rem 0 } .topic li::marker { color: #7a35c4; font-weight: 800 } .topic b { font-weight: 800 } .topic div > :last-child { margin-bottom: 0 }
+.keys { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); gap: 0 2.5rem; margin: 0 0 1.25rem } .keys div { display: flex; gap: 1rem; align-items: center; min-height: 3.6rem; padding: .5rem 0; border-bottom: 1px solid var(--line) } .keys dt { flex: 0 0 10.5rem; font-weight: 750 } .keys dd { margin: 0 }
+kbd { display: inline-block; min-width: 2.1em; padding: .05em .5em .1em; text-align: center; font: inherit; font-weight: 750; color: #fff; background: var(--ink); box-shadow: 0 3px 0 #8a8fb5 } .keys kbd { margin-right: .1em }
+.rounds { display: flex; align-items: end; gap: 2px; height: 3rem; max-width: 42rem; margin: 0 0 .6rem; padding: 0 } .rounds i { flex: 1; height: 38%; background: var(--rim); transform: skewX(-12deg) } .rounds i:nth-child(5n) { height: 72%; background: #7a35c4 } .rounds i:last-child { height: 100%; flex: 2.5; background: var(--gold); box-shadow: inset 0 0 0 2px var(--ink) }
+
+table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums } th, td { padding: .85rem .75rem; text-align: right; border-bottom: 1px solid var(--line) } th { color: var(--dim); font-size: .95rem; font-weight: 500 }
+th:nth-child(2), td:nth-child(2) { text-align: left; width: 55% } th:first-child, td:first-child { text-align: left; white-space: nowrap } td:first-child { font: 400 1.5rem/1 Gasoek, Body, sans-serif } td:nth-child(2) { font-weight: 750 }
+tbody tr:first-child td { font-size: 1.35rem; color: var(--gold) } tbody tr:first-child td:first-child { font-size: 2.4rem }
+tbody tr.me td { background: var(--cyan); color: var(--ink) }
+#no-rank { font-size: 1.15rem }
+
+#event { background: var(--ink2) } #event-body { font-size: 1.15rem; color: var(--text) } #event-when { color: var(--gold) }
+#event-body, #reports p { white-space: pre-wrap } #event-lists { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 1.5rem 3rem; margin-top: 2rem } #event h3 { margin: 0 0 .5rem; padding-bottom: .5rem; border-bottom: 2px solid var(--cyan); font-size: 1.15rem } #event ol { margin: 0; padding: 0; list-style: none } #event li { padding: .5rem 0; border-bottom: 1px solid #4a4d75 }
+#reports { list-style: none; padding: 0; margin: 0 auto 1.5rem } #reports li { padding: 1.1rem 0; border-bottom: 1px solid var(--line) } #reports small { color: var(--dim); font-size: .95rem } #reports p { margin: .3rem 0 .6rem; color: var(--text); max-width: 52rem } #reports pre { white-space: pre-wrap; color: var(--dim); font-size: .85rem } #reports summary { padding: .4rem 0; cursor: pointer }
+#admin button { display: inline-block } #sure { margin-top: 1.5rem; padding: 1.25rem; border: 2px solid var(--gold) } #sure b { color: var(--gold) }
+footer { padding: 2rem var(--side) 3rem; color: var(--dim); font-size: .95rem } footer p { max-width: var(--wide); margin: auto }
+
+@media (max-width: 60rem) {
+  .stage { grid-template-columns: minmax(0, 1fr) } .window { width: 100%; max-width: 31rem } .steps { grid-template-columns: 1fr 1fr } .topic { grid-template-columns: minmax(0, 1fr) }
+  .glass { height: 46rem; object-position: 56% 0; -webkit-mask: linear-gradient(#000 75%, transparent); mask: linear-gradient(#000 75%, transparent) }
+  h1 { margin-top: 3.5rem; font-size: clamp(4rem, 23vw, 9rem) }
+}
+@media (max-width: 34rem) { .steps { grid-template-columns: 1fr } .window { padding-inline: 1.25rem } .window .tabs, .window h2 { margin-inline: -1.25rem } .window h2 { padding-left: 1.25rem } th, td { padding-inline: .35rem } th:nth-child(2), td:nth-child(2) { width: 46% } .keys dt { flex-basis: 9.2rem; white-space: nowrap } .keys kbd { min-width: 1.85em; padding-inline: .35em } .top a { padding-inline: .9rem } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto } *, ::before, ::after { animation: none !important; transition: none !important } }
