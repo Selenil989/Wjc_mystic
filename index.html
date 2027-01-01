@@ -62,6 +62,12 @@
   </section>
   </div>
 </div>
+  <section id="event" class="band" hidden>
+    <h2 id="event-title"></h2>
+    <p id="event-body"></p>
+    <p id="event-when"></p>
+    <div id="event-lists"></div>
+  </section>
   <section id="admin" class="band" hidden>
     <h2>운영자: 버그 제보</h2>
     <label>보기 <select id="which">
@@ -70,19 +76,13 @@
     <p>Claude가 먼저 검수하고, 운영자의 판정이 항상 앞섭니다. 유효만 이벤트 횟수에 셉니다.</p>
     <p id="admin-say" role="status"></p>
     <ul id="reports"></ul>
-    <button class="quiet small" id="close-event">이벤트 마감하기</button>
+    <div><button class="quiet small" id="close-event">이벤트 마감하기</button></div>
     <div id="sure" hidden>
       <p>지금 마감하면 아래 회원이 영웅 지명권을 받습니다. <b>되돌릴 수 없습니다.</b></p>
       <ul id="would-win"></ul>
       <button class="small" id="close-now">마감하고 지명권 주기</button>
       <button class="quiet small" id="not-now">취소</button>
     </div>
-  </section>
-  <section id="event" class="band" hidden>
-    <h2 id="event-title"></h2>
-    <p id="event-body"></p>
-    <p id="event-when"></p>
-    <div id="event-lists"></div>
   </section>
 </div>
 <section id="files" hidden>
