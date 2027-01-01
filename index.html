@@ -289,9 +289,33 @@ async function reports() {
     $("admin-say").textContent = all.length ? `${all.length}건` : "제보가 없습니다.";
     $("reports").replaceChildren(...all.map(b => el("li", null,
       el("small", `${b.name}, ${new Date(b.at).toLocaleString("ko-KR")}, ${VERDICTS[b.verdict]}`), el("p", b.body),
-      el("details", null, el("summary", "게임 상태"), el("pre", JSON.stringify(b.state, null, 1))),
+      el("details", null, el("summary", "게임 상태"), el("pre", JSON.stringify(b.state, null, 1))), before(b.id),
       ...Object.keys(VERDICTS).filter(v => v !== b.verdict).map(v => { const k = el("button", v === "new" ? "확인 전으로" : VERDICTS[v]); k.className = "quiet small"; k.onclick = () => judge(k, b.id, v); return k; }))));
   } catch (e) { $("admin-say").textContent = adminWords(e); }
+}
+// 누르기 직전 3분의 기록과 화면. 커서 펼칠 때만 받는다.
+function before(report) {
+  const box = el("div"), d = el("details", null, el("summary", "직전 3분 기록과 화면"), box);
+  d.ontoggle = async () => {
+    if (!d.open || box.childElementCount) return;
+    box.textContent = "불러오는 중입니다.";
+    try {
+      const { log, shot } = await rpc("bug_detail", { report }), parts = [];
+      if (/^[A-Za-z0-9+/\s]+=*\s*$/.test(shot ?? "")) { const i = el("img"); i.src = "data:image/jpeg;base64," + shot; i.alt = "제보를 누른 순간의 게임 화면"; parts.push(i); }
+      if (log) {
+        const kinds = Object.create(null), lines = el("ol");
+        for (const line of log.split(/\r?\n/).filter(Boolean)) {
+          const [at, kind = "", ...rest] = line.split("\t");
+          const li = el("li", null, el("b", at), " ", el("i", kind), " " + rest.join("\t"));
+          (kinds[kind] ??= []).push(li); lines.append(li);
+        }
+        const picks = Object.entries(kinds).map(([kind, all]) => { const c = el("input"); c.type = "checkbox"; c.checked = true; c.onchange = () => all.forEach(li => li.hidden = !c.checked); return el("label", null, c, ` ${kind || "종류 없음"} ${all.length}`); });
+        lines.className = "log"; lines.tabIndex = 0; lines.setAttribute("aria-label", "게임 기록"); parts.push(el("div", null, ...picks), lines);
+      }
+      box.replaceChildren(...(parts.length ? parts : [el("p", "남아 있는 기록이 없습니다.")]));
+    } catch (e) { box.textContent = adminWords(e) + " 접었다가 다시 펼치면 또 불러옵니다."; }
+  };
+  return d;
 }
 async function judge(k, report, says) {
   k.disabled = true;
