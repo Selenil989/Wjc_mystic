@@ -252,7 +252,7 @@ $("download").onclick = async () => {
   finally { $("download").disabled = false; }
 };
 function enter(s) { sessionStorage.member = JSON.stringify({ token: s.access_token, id: s.user.id }); return show(); }
-function leave() { sessionStorage.removeItem("member"); $("mine").hidden = $("naming").hidden = $("game").hidden = true; $("admin").hidden = $("sure").hidden = true; $("reports").replaceChildren(); form.hidden = false; mark(); offer(); loadEvent(); }
+function leave() { sessionStorage.removeItem("member"); $("mine").hidden = $("naming").hidden = $("game").hidden = true; $("admin").hidden = $("sure").hidden = true; $("reports").replaceChildren(); form.hidden = false; mark(); offer(); }
 // 내 줄은 로그인하면 색이 바뀐다.
 function mark() { for (const tr of $("places").rows) tr.className = !$("mine").hidden && tr.cells[1].textContent === $("my-name").textContent ? "me" : ""; }
 async function ranking() {
@@ -266,11 +266,9 @@ async function ranking() {
 const el = (tag, text, ...kids) => { const e = document.createElement(tag); if (text != null) e.textContent = text; e.append(...kids); return e; };
 function showEvent(e) {
   if (!e) return;
-  // 기간이 정해지기 전에는 운영자에게만 미리 보인다.
-  const open = e.closed || e.starts || e.ends;
-  $("event").hidden = !open && $("admin").hidden;
+  $("event").hidden = false;
   $("event-title").textContent = e.title; $("event-body").textContent = e.body;
-  $("event-when").textContent = e.closed ? "마감된 이벤트입니다." : e.starts || e.ends ? e.ends ? `기간: ${e.starts} ~ ${e.ends}` : `기간: ${e.starts}부터, 마감할 때까지` : "기간이 정해지지 않아 운영자에게만 보입니다.";
+  $("event-when").textContent = e.closed ? "마감된 이벤트입니다." : `기간: ${e.when}`;
   const list = (title, all, unit) => el("div", null, el("h3", title), all.length ? el("ol", null, ...all.map(x => el("li", unit ? `${x.place}위 ${x.name}, ${x.n}${unit}` : x.name))) : el("p", "아직 없습니다."));
   $("event-lists").replaceChildren(...(e.closed ? [list("영웅 지명권을 받은 회원", e.winners, "")] : []), list("클리어 횟수", e.clears, "회"), list("유효한 버그 제보", e.bugs, "번"));
 }
@@ -284,7 +282,7 @@ async function admin() {
   try { $("admin").hidden = !await rpc("is_admin", {}); } catch { $("admin").hidden = true; }
   const called = sessionStorage.bugs; sessionStorage.removeItem("bugs");
   if (called) $("which").value = "unsure";
-  await Promise.all([loadEvent(), $("admin").hidden || reports()]);
+  if (!$("admin").hidden) await reports();
   if (called && !$("admin").hidden) go("admin");
 }
 async function reports() {
