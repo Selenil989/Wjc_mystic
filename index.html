@@ -29,7 +29,10 @@ table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nu
 th, td { padding: .6rem .5rem; text-align: right; border-bottom: 1px solid var(--line) } th { color: var(--dim); font-size: .95rem; font-weight: 400 } th:nth-child(2), td:nth-child(2) { text-align: left; width: 50% } th:first-child, td:first-child { text-align: left; white-space: nowrap }
 tr.me td { color: var(--torch); font-weight: 700 }
 #get { margin-top: 2rem; max-width: 24rem } #get p { margin: .7rem 0 .4rem; font-size: .95rem } a { color: var(--torch) }
-#guide, #ranking { grid-column: 1 / -1 } #guide h3 { margin: 2.2rem 0 .6rem; font-size: 1.1rem } #guide p, #guide li { max-width: 44rem } #guide ol, #guide ul { margin: 0 0 1rem; padding-left: 1.3rem; color: var(--dim) } #guide b { color: var(--text) }
+#admin, #event, #guide, #ranking { grid-column: 1 / -1 } #guide h3 { margin: 2.2rem 0 .6rem; font-size: 1.1rem } #guide p, #guide li { max-width: 44rem } #guide ol, #guide ul { margin: 0 0 1rem; padding-left: 1.3rem; color: var(--dim) } #guide b { color: var(--text) }
+#event-body, #reports p { white-space: pre-wrap; overflow-wrap: anywhere } #event-lists { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 0 2.5rem } #event h3 { margin: 1rem 0 .3rem; font-size: 1.05rem } #event ol { margin: 0; list-style: none; padding: 0 }
+#reports { list-style: none; padding: 0; margin: 0 0 1.5rem } #reports li { padding: 1rem 0; border-bottom: 1px solid var(--line) } #reports p { margin: .3rem 0 .6rem; color: var(--text); max-width: none } #reports pre { white-space: pre-wrap; overflow-wrap: anywhere; color: var(--dim); font-size: .85rem }
+#sure { margin-top: 1.25rem } button.small { width: auto; padding: .45rem .9rem; margin: .5rem .4rem 0 0 } select { font: inherit; padding: .4rem; color: var(--text); background: var(--slab); border: 1px solid #6d6551; border-radius: 4px }
 .keys { display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: 0 2.5rem; margin: 0 0 1rem } .keys div { display: flex; gap: 1rem; align-items: baseline; padding: .5rem 0; border-bottom: 1px solid var(--line) } .keys dt { flex: 0 0 8.5rem; color: var(--text) } .keys dd { margin: 0; font-size: 1rem; color: var(--dim) }
 kbd { display: inline-block; min-width: 1.8em; padding: 0 .4em; text-align: center; font: inherit; font-size: .88em; color: var(--text); background: var(--slab); border: 1px solid #6d6551; border-radius: 4px }
 [hidden] { display: none !important }
@@ -83,6 +86,27 @@ kbd { display: inline-block; min-width: 1.8em; padding: 0 .4em; text-align: cent
       <button class="quiet" id="leave">로그아웃</button>
     </div>
     <p id="say" role="status"></p>
+  </section>
+  <section id="admin" hidden>
+    <h2>운영자: 버그 제보</h2>
+    <label>보기 <select id="which">
+      <option value="new">확인 전</option><option value="valid">유효</option><option value="invalid">무효</option><option value="duplicate">중복</option><option value="all">전부</option>
+    </select></label>
+    <p id="admin-say" role="status"></p>
+    <ul id="reports"></ul>
+    <button class="quiet small" id="close-event">이벤트 마감하기</button>
+    <div id="sure" hidden>
+      <p>지금 마감하면 아래 회원이 영웅 지명권을 받습니다. <b>되돌릴 수 없습니다.</b></p>
+      <ul id="would-win"></ul>
+      <button class="small" id="close-now">마감하고 지명권 주기</button>
+      <button class="quiet small" id="not-now">취소</button>
+    </div>
+  </section>
+  <section id="event" hidden>
+    <h2 id="event-title"></h2>
+    <p id="event-body"></p>
+    <p id="event-when"></p>
+    <div id="event-lists"></div>
   </section>
   <section id="guide">
     <h2>게임 안내</h2>
@@ -209,7 +233,7 @@ $("download").onclick = async () => {
   finally { $("download").disabled = false; }
 };
 function enter(s) { sessionStorage.member = JSON.stringify({ token: s.access_token, id: s.user.id }); return show(); }
-function leave() { sessionStorage.removeItem("member"); $("mine").hidden = $("naming").hidden = $("game").hidden = true; form.hidden = false; mark(); offer(); }
+function leave() { sessionStorage.removeItem("member"); $("mine").hidden = $("naming").hidden = $("game").hidden = true; $("admin").hidden = $("sure").hidden = true; $("reports").replaceChildren(); form.hidden = false; mark(); offer(); loadEvent(); }
 // 내 줄은 로그인하면 색이 바뀐다.
 function mark() { for (const tr of $("places").rows) tr.className = !$("mine").hidden && tr.cells[1].textContent === $("my-name").textContent ? "me" : ""; }
 async function ranking() {
@@ -219,6 +243,59 @@ async function ranking() {
     $("no-rank").hidden = all.length > 0; document.querySelector("#ranking table").hidden = !all.length; mark();
   } catch { $("no-rank").textContent = "랭킹을 불러오지 못했습니다. 잠시 뒤에 다시 열어 주세요."; }
 }
+// 안의 글은 플레이어가 쓴 것이라 textContent로만 넣는다.
+const el = (tag, text, ...kids) => { const e = document.createElement(tag); if (text != null) e.textContent = text; e.append(...kids); return e; };
+function showEvent(e) {
+  if (!e) return;
+  // 기간이 정해지기 전에는 운영자에게만 미리 보인다.
+  const open = e.closed || e.starts || e.ends;
+  $("event").hidden = !open && $("admin").hidden;
+  $("event-title").textContent = e.title; $("event-body").textContent = e.body;
+  $("event-when").textContent = e.closed ? "마감된 이벤트입니다." : e.starts || e.ends ? `기간: ${e.starts} ~ ${e.ends}` : "기간이 정해지지 않아 운영자에게만 보입니다.";
+  const list = (title, all, unit) => el("div", null, el("h3", title), all.length ? el("ol", null, ...all.map(x => el("li", unit ? `${x.place}위 ${x.name}, ${x.n}${unit}` : x.name))) : el("p", "아직 없습니다."));
+  $("event-lists").replaceChildren(...(e.closed ? [list("영웅 지명권을 받은 회원", e.winners, "")] : []), list("클리어 횟수", e.clears, "회"), list("유효한 버그 제보", e.bugs, "번"));
+}
+const loadEvent = () => call("/rest/v1/rpc/event_now", {}).then(showEvent, () => {});
+const rpc = (name, body) => call("/rest/v1/rpc/" + name, body, member().token);
+const VERDICTS = { new: "확인 전", valid: "유효", invalid: "무효", duplicate: "중복" };
+const adminWords = e => e.status === 401 ? "로그인이 끝났습니다. 로그아웃하고 다시 로그인해 주세요." : words(e);
+// 화면만 숨기는 것이고, 막는 일은 수파베이스의 각 함수가 한다.
+async function admin() {
+  try { $("admin").hidden = !await rpc("is_admin", {}); } catch { $("admin").hidden = true; }
+  await Promise.all([loadEvent(), $("admin").hidden || reports()]);
+}
+async function reports() {
+  try {
+    const which = $("which").value, all = await rpc("bug_list", { which });
+    if (which !== $("which").value) return;
+    $("admin-say").textContent = all.length ? `${all.length}건` : "제보가 없습니다.";
+    $("reports").replaceChildren(...all.map(b => el("li", null,
+      el("small", `${b.name}, ${new Date(b.at).toLocaleString("ko-KR")}, ${VERDICTS[b.verdict]}`), el("p", b.body),
+      el("details", null, el("summary", "게임 상태"), el("pre", JSON.stringify(b.state, null, 1))),
+      ...Object.keys(VERDICTS).filter(v => v !== b.verdict).map(v => { const k = el("button", v === "new" ? "확인 전으로" : VERDICTS[v]); k.className = "quiet small"; k.onclick = () => judge(k, b.id, v); return k; }))));
+  } catch (e) { $("admin-say").textContent = adminWords(e); }
+}
+async function judge(k, report, says) {
+  k.disabled = true;
+  try { await rpc("judge_bug", { report, says }); await Promise.all([reports(), loadEvent()]); }
+  catch (e) { k.disabled = false; $("admin-say").textContent = adminWords(e); }
+}
+$("which").onchange = reports;
+$("close-event").onclick = async () => {
+  try {
+    const e = await rpc("event_now", {});
+    if (e.closed) return $("admin-say").textContent = "이미 마감한 이벤트입니다.";
+    const first = (title, all) => { const top = all.filter(x => x.place === 1).map(x => x.name); return el("li", `${title} 1위: ${top.length ? top.join(", ") : "없음"}`); };
+    $("would-win").replaceChildren(first("클리어 횟수", e.clears), first("유효한 버그 제보", e.bugs));
+    $("sure").hidden = false; $("not-now").focus();
+  } catch (e) { $("admin-say").textContent = adminWords(e); }
+};
+$("not-now").onclick = () => { $("sure").hidden = true; $("close-event").focus(); };
+$("close-now").onclick = async () => {
+  $("close-now").disabled = true;
+  try { showEvent(await rpc("close_event", {})); $("sure").hidden = true; $("admin-say").textContent = "이벤트를 마감하고 지명권을 줬습니다."; }
+  catch (e) { $("admin-say").textContent = adminWords(e); } finally { $("close-now").disabled = false; }
+};
 const badName = name => !NAME.test(name) || /^\d+$/.test(name) ? "닉네임은 한글 2~12자 또는 영문 3~16자로 정해 주세요." : "";
 // 게임이 연 창이면 주소 뒤에 번호가 있다. 구글에 다녀와도 남게 둔다.
 function asked() { const c = sessionStorage.game; $("game").hidden = !c; if (c) $("digits").textContent = c.slice(-4).toUpperCase(); }
@@ -234,7 +311,7 @@ async function show() {
     $("clears").textContent = (r ? r.clears : 0) + "회";
     $("best").textContent = r ? r.best : "아직 없음";
     $("when").textContent = r ? new Date(r.updated_at).toLocaleString("ko-KR", { dateStyle: "long", timeStyle: "short" }) : "게임에 로그인해서 한 판 해 보세요";
-    $("mine").hidden = false; asked(); mark(); offer();
+    $("mine").hidden = false; asked(); mark(); offer(); admin();
   } catch (e) { if (e.status === 401) leave(); else say(words(e)); }
 }
 form.onsubmit = async ev => {
@@ -291,6 +368,7 @@ async function arrive() {
 addEventListener("hashchange", arrive);
 arrive();
 ranking();
+loadEvent();
 call("/functions/v1/game-download").then(f => { file = f; offer(); }, () => {});
 </script>
 </html>
