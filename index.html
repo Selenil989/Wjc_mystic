@@ -88,7 +88,7 @@
     <ul id="members"></ul>
     <h2>운영자: 버그 제보</h2>
     <label>보기 <select id="which">
-      <option value="unsure">확인 필요</option><option value="new">검수 전</option><option value="valid">유효</option><option value="invalid">무효</option><option value="duplicate">중복</option><option value="all">전부</option>
+      <option value="all">전부</option><option value="new">검수 전</option><option value="unsure">확인 필요</option><option value="valid">유효</option><option value="invalid">무효</option><option value="duplicate">중복</option>
     </select></label>
     <p>Claude가 먼저 검수하고, 운영자의 판정이 항상 앞섭니다. 유효만 이벤트 횟수에 셉니다.</p>
     <p id="admin-say" role="status"></p>
@@ -339,10 +339,10 @@ async function members() {
 }
 async function reports() {
   try {
-    const which = $("which").value, [all, unsure] = await Promise.all([rpc("bug_list", { which }), which !== "unsure" && rpc("bug_list", { which: "unsure" })]);
+    const which = $("which").value, [all, fresh, unsure] = await Promise.all([which, "new", "unsure"].map(which => rpc("bug_list", { which })));
     if (which !== $("which").value) return;
-    $("which").options[0].textContent = `확인 필요 (${(unsure || all).length})`;
-    $("admin-say").textContent = all.length ? `${all.length}건` : "제보가 없습니다.";
+    $("which").options[1].textContent = `검수 전 (${fresh.length})`; $("which").options[2].textContent = `확인 필요 (${unsure.length})`;
+    $("admin-say").textContent = `${all.length ? `${all.length}건` : "제보가 없습니다."} (검수 전 ${fresh.length}건, 확인 필요 ${unsure.length}건)`;
     $("reports").replaceChildren(...all.map(b => {
       const why = el("input"); why.maxLength = 500; why.value = b.judged_by === "admin" ? b.reason ?? "" : "";
       const by = b.judged_by && `${b.judged_by === "admin" ? "운영자" : "Claude"}, ${time(b.judged_at)}${b.reason ? ": " + b.reason : ""}`;
