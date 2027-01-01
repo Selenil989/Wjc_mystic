@@ -25,6 +25,9 @@ button.quiet { background: none; color: var(--text); border: 1px solid #6d6551 }
 :focus-visible { outline: 3px solid var(--torch); outline-offset: 2px }
 #say { min-height: 1.65em; margin: .9rem 0 0; color: var(--bad) } #say.good { color: var(--good) }
 dl { margin: 0 0 1.5rem } dt { color: var(--dim); font-size: .95rem } dd { margin: 0 0 1rem; font-size: 1.15rem } dd.best { font-size: 2.6rem; font-weight: 800; line-height: 1.2; color: var(--torch) }
+#ranking { grid-column: 1 / -1 } table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums }
+th, td { padding: .6rem .5rem; text-align: right; border-bottom: 1px solid var(--line) } th { color: var(--dim); font-size: .95rem; font-weight: 400 } th:nth-child(2), td:nth-child(2) { text-align: left; width: 50% } th:first-child, td:first-child { text-align: left; white-space: nowrap }
+tr.me td { color: var(--torch); font-weight: 700 }
 [hidden] { display: none !important }
 @media (max-width: 48rem) { main { grid-template-columns: 1fr } }
 </style>
@@ -66,10 +69,18 @@ dl { margin: 0 0 1.5rem } dt { color: var(--dim); font-size: .95rem } dd { margi
     </div>
     <div id="mine" hidden>
       <h2 id="my-name"></h2>
-      <dl><dt>최고 라운드</dt><dd class="best" id="best"></dd><dt>마지막 저장</dt><dd id="when"></dd></dl>
+      <dl><dt>클리어 횟수</dt><dd class="best" id="clears"></dd><dt>최고 라운드</dt><dd id="best"></dd><dt>마지막 저장</dt><dd id="when"></dd></dl>
       <button class="quiet" id="leave">로그아웃</button>
     </div>
     <p id="say" role="status"></p>
+  </section>
+  <section id="ranking">
+    <h2>랭킹</h2>
+    <p id="no-rank">아직 기록이 없습니다.</p>
+    <table hidden>
+      <thead><tr><th scope="col">순위</th><th scope="col">닉네임</th><th scope="col">클리어</th><th scope="col">최고 라운드</th></tr></thead>
+      <tbody id="places"></tbody>
+    </table>
   </section>
 </main>
 <script src="config.js"></script>
@@ -108,7 +119,16 @@ function mode(join) {
 }
 // 로그인은 이 탭에만 남는다.
 function enter(s) { sessionStorage.member = JSON.stringify({ token: s.access_token, id: s.user.id }); return show(); }
-function leave() { sessionStorage.removeItem("member"); $("mine").hidden = $("naming").hidden = $("game").hidden = true; form.hidden = false; }
+function leave() { sessionStorage.removeItem("member"); $("mine").hidden = $("naming").hidden = $("game").hidden = true; form.hidden = false; mark(); }
+// 내 줄은 로그인하면 색이 바뀐다.
+function mark() { for (const tr of $("places").rows) tr.className = !$("mine").hidden && tr.cells[1].textContent === $("my-name").textContent ? "me" : ""; }
+async function ranking() {
+  try {
+    const all = await call("/rest/v1/rpc/ranking", {});
+    $("places").replaceChildren(...all.map(x => { const tr = document.createElement("tr"); for (const v of [x.place, x.name, x.clears + "회", x.best]) tr.insertCell().textContent = v; return tr; }));
+    $("no-rank").hidden = all.length > 0; document.querySelector("#ranking table").hidden = !all.length; mark();
+  } catch { $("no-rank").textContent = "랭킹을 불러오지 못했습니다. 잠시 뒤에 다시 열어 주세요."; }
+}
 const badName = name => !NAME.test(name) || /^\d+$/.test(name) ? "닉네임은 한글 2~12자 또는 영문 3~16자로 정해 주세요." : "";
 // 게임이 연 창이면 주소 뒤에 번호가 있다. 구글에 다녀와도 남게 둔다.
 function asked() { const c = sessionStorage.game; $("game").hidden = !c; if (c) $("digits").textContent = c.slice(-4).toUpperCase(); }
@@ -116,14 +136,15 @@ async function show() {
   const s = JSON.parse(sessionStorage.member || "null");
   if (!s) return;
   try {
-    const [me] = await call(`/rest/v1/profiles?select=name,records(best,updated_at)&id=eq.${s.id}`, null, s.token);
+    const [me] = await call(`/rest/v1/profiles?select=name,records(best,clears,updated_at)&id=eq.${s.id}`, null, s.token);
     form.hidden = true; $("naming").hidden = !!me;
     if (!me) return;
     const r = me.records;
     $("my-name").textContent = me.name;
+    $("clears").textContent = (r ? r.clears : 0) + "회";
     $("best").textContent = r ? r.best : "아직 없음";
     $("when").textContent = r ? new Date(r.updated_at).toLocaleString("ko-KR", { dateStyle: "long", timeStyle: "short" }) : "게임에 로그인해서 한 판 해 보세요";
-    $("mine").hidden = false; asked();
+    $("mine").hidden = false; asked(); mark();
   } catch (e) { if (e.status === 401) leave(); else say(words(e)); }
 }
 form.onsubmit = async ev => {
@@ -179,5 +200,6 @@ async function arrive() {
 // 이미 열린 이 창으로 게임이 다시 부를 수도 있다.
 addEventListener("hashchange", arrive);
 arrive();
+ranking();
 </script>
 </html>
