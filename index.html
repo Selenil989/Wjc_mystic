@@ -249,7 +249,7 @@ function showEvent(e) {
   const open = e.closed || e.starts || e.ends;
   $("event").hidden = !open && $("admin").hidden;
   $("event-title").textContent = e.title; $("event-body").textContent = e.body;
-  $("event-when").textContent = e.closed ? "마감된 이벤트입니다." : e.starts || e.ends ? `기간: ${e.starts} ~ ${e.ends}` : "기간이 정해지지 않아 운영자에게만 보입니다.";
+  $("event-when").textContent = e.closed ? "마감된 이벤트입니다." : e.starts || e.ends ? e.ends ? `기간: ${e.starts} ~ ${e.ends}` : `기간: ${e.starts}부터, 마감할 때까지` : "기간이 정해지지 않아 운영자에게만 보입니다.";
   const list = (title, all, unit) => el("div", null, el("h3", title), all.length ? el("ol", null, ...all.map(x => el("li", unit ? `${x.place}위 ${x.name}, ${x.n}${unit}` : x.name))) : el("p", "아직 없습니다."));
   $("event-lists").replaceChildren(...(e.closed ? [list("영웅 지명권을 받은 회원", e.winners, "")] : []), list("클리어 횟수", e.clears, "회"), list("유효한 버그 제보", e.bugs, "번"));
 }
