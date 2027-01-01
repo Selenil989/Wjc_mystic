@@ -32,17 +32,15 @@
   </section>
   <section class="window tilt">
     <form id="door">
-      <div class="tabs">
-        <button type="button" id="to-join" aria-pressed="true">회원가입</button>
-        <button type="button" id="to-login" aria-pressed="false">로그인</button>
-      </div>
-      <label id="name-row">닉네임 <small>한글 2~12자 또는 영문 3~16자, 숫자를 섞을 수 있습니다</small>
-        <input name="name" autocomplete="nickname" maxlength="16" required></label>
+      <h2 id="door-title">로그인</h2>
+      <label id="name-row" hidden>닉네임 <small>한글 2~12자 또는 영문 3~16자, 숫자를 섞을 수 있습니다</small>
+        <input name="name" autocomplete="nickname" maxlength="16" required disabled></label>
       <label>이메일 <input name="email" type="email" autocomplete="email" required></label>
-      <label>비밀번호 <small id="password-rule">8자 이상</small>
-        <input name="password" type="password" autocomplete="new-password" minlength="8" maxlength="72" required></label>
-      <button id="go">가입하기</button>
+      <label>비밀번호 <small id="password-rule" hidden>8자 이상</small>
+        <input name="password" type="password" autocomplete="current-password" minlength="1" maxlength="72" required></label>
+      <button id="go">로그인</button>
       <button type="button" class="google" id="google" hidden>구글 계정으로 계속하기</button>
+      <button type="button" class="quiet" id="turn">회원가입</button>
     </form>
     <form id="naming" hidden>
       <h2>닉네임 정하기</h2>
@@ -230,7 +228,7 @@
 <script src="config.js"></script>
 <script>
 const $ = id => document.getElementById(id), form = $("door"), NAME = /^([가-힣0-9]{2,12}|[A-Za-z0-9]{3,16})$/;
-let joining = true;
+let joining = false;
 const say = (text, good) => { $("say").textContent = text; $("say").className = good ? "good" : ""; };
 async function call(path, body, token, method = body ? "POST" : "GET") {
   let r;
@@ -253,7 +251,8 @@ function words(e) {
 }
 function mode(join) {
   joining = join;
-  $("to-join").setAttribute("aria-pressed", join); $("to-login").setAttribute("aria-pressed", !join);
+  $("door-title").textContent = join ? "회원가입" : "로그인";
+  $("turn").textContent = join ? "로그인으로 돌아가기" : "회원가입";
   $("name-row").hidden = $("password-rule").hidden = !join;
   form.name.disabled = !join;
   form.elements.password.autocomplete = join ? "new-password" : "current-password";
@@ -308,6 +307,7 @@ function showEvent(e) {
 const loadEvent = () => call("/rest/v1/rpc/event_now", {}).then(showEvent, () => {});
 const rpc = (name, body) => call("/rest/v1/rpc/" + name, body, member().token);
 const VERDICTS = { unsure: "확인 필요", new: "검수 전", valid: "유효", invalid: "무효", duplicate: "중복" };
+const OPINIONS = { valid: "유효해요", not_bug: "버그는 아니에요", more: "더 알려 주세요" };
 const adminWords = e => e.status === 401 ? "로그인이 끝났습니다. 로그아웃하고 다시 로그인해 주세요." : words(e);
 const time = at => new Date(at).toLocaleString("ko-KR");
 // 화면만 숨기는 것이고, 막는 일은 수파베이스의 각 함수가 한다.
@@ -349,6 +349,7 @@ async function reports() {
       return el("li", null,
         el("small", `${b.name}, ${time(b.at)}, 회원 번호 ${b.who}`), el("p", b.body),
         el("p", null, el("b", VERDICTS[b.verdict]), by ? ` (${by})` : ""),
+        ...(b.claude_says ? [el("p", null, el("b", "클로드 검수: "), `${OPINIONS[b.claude_says]}. ${b.claude_note}`)] : []),
         el("details", null, el("summary", "게임 상태"), el("pre", JSON.stringify(b.state, null, 1))), ...(b.has_log || b.has_shot ? [before(b.id)] : []),
         el("label", null, "판정 이유 (안 써도 됩니다)", why),
         ...Object.keys(VERDICTS).filter(v => v !== b.verdict).map(v => { const k = el("button", v === "new" ? "다시 검수" : VERDICTS[v]); k.className = "quiet small"; k.onclick = () => judge(k, b.id, v, why.value); return k; }));
@@ -441,7 +442,7 @@ form.onsubmit = async ev => {
     }
   } catch (e) { say(words(e)); } finally { $("go").disabled = false; }
 };
-$("to-join").onclick = () => mode(true); $("to-login").onclick = () => mode(false);
+$("turn").onclick = () => { mode(!joining); (joining ? form.elements.name : form.email).focus(); };
 $("leave").onclick = () => { leave(); mode(false); };
 $("naming").onsubmit = async ev => {
   ev.preventDefault();

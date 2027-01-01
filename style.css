@@ -74,16 +74,14 @@ h1 span:nth-child(4) { --d: 3; --x: -.03em; --y: .03em; --r: 1.2deg; clip-path: 
 .window { padding: 0 1.6rem 1.25rem }
 .window::after { content: ""; position: absolute; inset: -.6rem; z-index: -2; opacity: .75; background: linear-gradient(90deg, var(--gold) 50%, var(--accent) 50%); clip-path: polygon(0 1.5rem, 3rem 0, 7rem 1rem, 50% 50%, 100% calc(100% - 4rem), calc(100% - .3rem) 100%, calc(100% - 6rem) calc(100% - .4rem), 50% 50%, .7rem 5rem); transition: transform .5s ease-out }
 .window.lit::after { transform: translate(calc(var(--ry) / 1deg * 1.2px), calc(var(--rx) / 1deg * -1.2px)) }
-.window .tabs, .window h2 { margin: 0 -1.6rem 1.4rem; background: var(--bar); clip-path: var(--cut) }
+.window h2 { margin: 0 -1.6rem 1.4rem; background: var(--bar); clip-path: var(--cut) }
 .window h2 { font-size: 1.2rem; padding: .95rem 2.5rem .95rem 1.6rem }
-.tabs { display: flex; padding: .6rem 1.75rem .6rem .8rem; gap: .25rem }
-.tabs button { min-height: 2.75rem; --face: transparent; color: var(--dim); font-weight: 650; padding-inline: 1rem } .tabs button:focus-visible { outline-offset: -3px }
-.tabs button[aria-pressed=true] { --face: var(--panel); color: var(--text) }
 label { display: block; margin-bottom: 1.1rem; font-weight: 650 } label small { display: block; font-size: .9rem; font-weight: 450; color: var(--dim) }
 input, select { font: inherit; font-weight: 500; color: var(--text); background: var(--field); border: 1.5px solid var(--edge); border-radius: 0; transition: border-color .15s }
 input { display: block; width: 100%; margin-top: .35rem; padding: .65rem .8rem } input:focus-visible { outline-offset: 0; border-color: transparent }
 select { min-height: 2.75rem; padding: .3rem .6rem; margin-left: .5rem }
 button.google { margin-top: .7rem; color: var(--text); --face: linear-gradient(var(--edge), var(--edge)) 0 0 / 100% 1px no-repeat, linear-gradient(var(--edge), var(--edge)) 0 100% / 100% 1px no-repeat, var(--field) }
+#turn { margin-top: 2rem }
 #game { margin-bottom: 1.75rem } #game b { font-size: 1.35em; font-weight: 800; letter-spacing: .08em; color: var(--on); background: var(--gold); padding: .05em .4em }
 #say { min-height: 1.7em; margin: .9rem 0 0; font-weight: 600; color: var(--bad) } #say.good { color: var(--good) }
 #mine dl { display: grid; grid-template-columns: 1fr 1fr; gap: 1.1rem 1rem; margin: 0 0 1.5rem } #mine dl div:last-child { grid-column: 1 / -1 }
@@ -138,7 +136,7 @@ footer { padding: 2rem var(--side) 3rem; color: var(--dim); font-size: .95rem } 
   .top { position: fixed; z-index: 3; inset: auto 0 0; flex-wrap: nowrap; gap: 0; padding: 0 0 env(safe-area-inset-bottom); background: var(--panel); border-top: 1px solid var(--line); font-size: .95rem }
   .top a { flex: 1; padding: .95rem .2rem .85rem; text-align: center; white-space: nowrap; clip-path: none; color: var(--dim); box-shadow: inset 0 3px transparent } .top a[aria-current] { background: none; color: var(--text); box-shadow: inset 0 3px var(--accent-text) }
   footer { padding-bottom: 7rem } #theme { top: .9rem }
-  .head { padding-top: 5.5rem } .steps { grid-template-columns: 1fr } .window { padding-inline: 1.25rem } .window .tabs, .window h2 { margin-inline: -1.25rem } .window h2 { padding-left: 1.25rem }
+  .head { padding-top: 5.5rem } .steps { grid-template-columns: 1fr } .window { padding-inline: 1.25rem } .window h2 { margin-inline: -1.25rem } .window h2 { padding-left: 1.25rem }
   .keys dt { flex-basis: 9.2rem; white-space: nowrap } .keys kbd { min-width: 1.85em; padding-inline: .35em }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto } *, ::before, ::after { animation: none !important; transition: none !important } }
