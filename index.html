@@ -7,17 +7,24 @@
 <meta name="theme-color" content="#15162b">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%2315162b' d='M0 0h32v32H0z'/%3E%3Cpath fill='%234fe3e0' d='M4 5l13-1-4 12z'/%3E%3Cpath fill='%23ffc96b' d='M20 4l8 6-12 7z'/%3E%3Cpath fill='%23f4f5fa' d='M15 20l13-7-3 15z'/%3E%3Cpath fill='%23c77dff' d='M4 11l7 8 10 9H5z'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="style.css">
+<nav class="top"><a href="#" aria-current="page">홈</a><a href="#download">다운로드</a><a href="#guide">게임 안내</a><a class="to-event" href="#event">이벤트</a><a class="to-admin" href="#admin">운영자</a></nav>
 <main>
+<div id="home">
 <div class="hero">
   <img class="glass" src="glass.svg" alt="">
-  <nav class="top"><a href="#">와장창 던전</a><a class="to-event" href="#event">이벤트</a><a href="#guide">게임 안내</a><a href="#ranking">랭킹</a></nav>
   <div class="stage">
   <section>
     <h1 aria-label="와장창 던전"><span aria-hidden="true">와장창<br>던전</span><span aria-hidden="true">와장창<br>던전</span><span aria-hidden="true">와장창<br>던전</span><span aria-hidden="true">와장창<br>던전</span></h1>
     <p class="lead">라운드마다 몰려오는 적을 깜빵 안에서 함께 막아내는 PC 멀티플레이 게임입니다.</p>
-    <div id="get">
-      <button id="download" disabled>다운로드 준비 중</button>
-      <p id="about-file" role="status">윈도우 10, 11용 게임을 준비하고 있습니다. 준비되면 로그인한 회원이 받을 수 있습니다.</p>
+  </section>
+  <section id="ranking">
+    <h2>랭킹</h2>
+    <p id="no-rank">아직 기록이 없습니다.</p>
+    <div class="scroll" tabindex="0" role="region" aria-label="랭킹 표">
+    <table hidden>
+      <thead><tr><th scope="col">순위</th><th scope="col">닉네임</th><th scope="col">클리어</th><th scope="col">최고 라운드</th></tr></thead>
+      <tbody id="places"></tbody>
+    </table>
     </div>
   </section>
   <section class="window paper">
@@ -54,12 +61,6 @@
     <p id="say" role="status"></p>
   </section>
   </div>
-  <ol class="steps">
-    <li>여기서 가입합니다.</li>
-    <li>로그인하고 게임을 내려받습니다.</li>
-    <li>게임을 켜고 같은 계정으로 로그인합니다.</li>
-    <li>기록이 계정에 남아서, 다음에 들어와도 이어집니다.</li>
-  </ol>
 </div>
   <section id="admin" class="band" hidden>
     <h2>운영자: 버그 제보</h2>
@@ -82,15 +83,30 @@
     <p id="event-when"></p>
     <div id="event-lists"></div>
   </section>
-  <section id="guide" class="band paper">
-    <h2>게임 안내</h2>
-    <p><span>한 방에 최대 16명이 들어가 50라운드까지 버팁니다. 적을 막고, 쉬는 시간에 상인에게서 카드와 장비를 골라 강해지세요.</span></p>
-
+</div>
+<section id="files" hidden>
+  <div class="head">
+    <img class="glass" src="glass.svg" alt="">
+    <div>
+    <h2>다운로드</h2>
+    <div id="get">
+      <button id="download" disabled>다운로드 준비 중</button>
+      <p id="about-file" role="status">윈도우 10, 11용 게임을 준비하고 있습니다. 준비되면 로그인한 회원이 받을 수 있습니다.</p>
+    </div>
+    </div>
+  </div>
+  <div class="band paper sheet">
+  <ol class="steps">
+    <li><span><a href="#">홈 화면</a>에서 가입합니다.</span></li>
+    <li>로그인하고 게임을 내려받습니다.</li>
+    <li>게임을 켜고 같은 계정으로 로그인합니다.</li>
+    <li>기록이 계정에 남아서, 다음에 들어와도 이어집니다.</li>
+  </ol>
     <div class="topic">
       <h3>설치와 시작</h3>
       <div>
     <ol>
-      <li>위에서 로그인하고 게임을 내려받아 압축을 풉니다. 압축 파일 안에서 바로 실행하면 켜지지 않을 수 있습니다.</li>
+      <li>로그인하고 게임을 내려받아 압축을 풉니다. 압축 파일 안에서 바로 실행하면 켜지지 않을 수 있습니다.</li>
       <li>푼 폴더에 든 "읽어주세요" 파일을 보고 게임을 켭니다. 윈도우가 막으면 "추가 정보", "실행"을 차례로 누르세요.</li>
       <li>로그인 창에 홈페이지의 이메일과 비밀번호를 넣습니다. 구글로 가입했다면 "구글 계정으로 로그인"을 누르고, 열린 인터넷 창의 확인 번호가 게임과 같을 때 허락하세요.</li>
       <li>첫 라운드 전에 "영웅 선택"에서 영웅을 고릅니다. 라운드가 시작되면 그 판이 끝날 때까지 바꿀 수 없습니다.</li>
@@ -98,6 +114,17 @@
     <p>손님으로도 해 볼 수 있지만, 손님의 기록은 저장되지 않습니다.</p>
       </div>
     </div>
+  </div>
+</section>
+<section id="guide" hidden>
+  <div class="head">
+    <img class="glass" src="glass.svg" alt="">
+    <div>
+    <h2>게임 안내</h2>
+    <p>한 방에 최대 16명이 들어가 50라운드까지 버팁니다. 적을 막고, 쉬는 시간에 상인에게서 카드와 장비를 골라 강해지세요.</p>
+    </div>
+  </div>
+  <div class="band paper sheet">
     <div class="topic">
       <h3>조작</h3>
       <div>
@@ -168,15 +195,8 @@
     <p>게임을 다시 켜고 같은 계정으로 들어오세요. 5분 동안 자리와 카드, 장비를 지켜 줍니다.</p>
       </div>
     </div>
-  </section>
-  <section id="ranking" class="band">
-    <h2>랭킹</h2>
-    <p id="no-rank">아직 기록이 없습니다.</p>
-    <table hidden>
-      <thead><tr><th scope="col">순위</th><th scope="col">닉네임</th><th scope="col">클리어</th><th scope="col">최고 라운드</th></tr></thead>
-      <tbody id="places"></tbody>
-    </table>
-  </section>
+  </div>
+</section>
 </main>
 <footer><p><a href="privacy.html">개인정보처리방침</a></p><p>글꼴: <a href="fonts/gasoek-OFL.txt">Gasoek One</a>, <a href="fonts/body-OFL.txt">Pretendard</a></p></footer>
 <script src="config.js"></script>
@@ -224,10 +244,10 @@ function offer() {
   $("about-file").textContent = `윈도우 10, 11용, ${mb < 1024 ? Math.ceil(mb) + "MB" : (mb / 1024).toFixed(1) + "GB"}, ${new Date(file.at).toLocaleDateString("ko-KR")} 판`;
 }
 $("download").onclick = async () => {
-  if ($("mine").hidden) { if (!form.hidden) { mode(false); form.email.focus(); } return say("로그인하면 게임을 받을 수 있습니다.", true); }
+  if ($("mine").hidden) { sessionStorage.want = 1; go(""); if (!form.hidden) { mode(false); form.email.focus(); } return say("로그인하면 게임을 받을 수 있습니다.", true); }
   $("download").disabled = true;
   try { location.assign((await call("/functions/v1/game-download", {}, member().token)).url); }
-  catch (e) { if (e.status === 401) { leave(); mode(false); say("다시 로그인하면 게임을 받을 수 있습니다."); } else $("about-file").textContent = words(e); }
+  catch (e) { if (e.status === 401) { sessionStorage.want = 1; leave(); go(""); mode(false); say("다시 로그인하면 게임을 받을 수 있습니다."); } else $("about-file").textContent = words(e); }
   finally { $("download").disabled = false; }
 };
 function enter(s) { sessionStorage.member = JSON.stringify({ token: s.access_token, id: s.user.id }); return show(); }
@@ -310,6 +330,8 @@ async function show() {
     $("best").textContent = r ? r.best : "아직 없음";
     $("when").textContent = r ? new Date(r.updated_at).toLocaleString("ko-KR", { dateStyle: "long", timeStyle: "short" }) : "게임에 로그인해서 한 판 해 보세요";
     $("mine").hidden = false; asked(); mark(); offer(); admin();
+    // 다운로드를 누르고 로그인하러 온 사람은 되돌려 보낸다.
+    if (sessionStorage.want) { sessionStorage.removeItem("want"); if (!sessionStorage.game) go("download"); }
   } catch (e) { if (e.status === 401) leave(); else say(words(e)); }
 }
 form.onsubmit = async ev => {
@@ -353,9 +375,22 @@ $("allow").onclick = async () => {
 $("google").onclick = () => location.assign(`${SITE.url}/auth/v1/authorize?provider=google&redirect_to=${encodeURIComponent(location.origin + location.pathname)}`);
 call("/auth/v1/settings").then(s => { $("google").hidden = !s.external.google; }, () => {});
 
+// 화면은 주소 뒤의 이름으로 나뉜다. 랭킹, 이벤트, 운영자 화면은 홈 안에 있다.
+const SCREENS = { "": "home", ranking: "home", event: "home", admin: "home", download: "files", guide: "guide" };
+const at = () => location.hash.slice(1), known = () => Object.hasOwn(SCREENS, at());
+function look() {
+  const shown = known() ? SCREENS[at()] : "home";
+  for (const id of ["home", "files", "guide"]) $(id).hidden = id !== shown;
+  for (const a of document.querySelectorAll(".top a")) a.toggleAttribute("aria-current", a.hash.slice(1) === (shown === "home" ? "" : at()));
+  document.title = { home: "", files: "다운로드 - ", guide: "게임 안내 - " }[shown] + "와장창 던전";
+  const spot = shown === "home" && at() && $(at());
+  if (spot) spot.scrollIntoView(); else scrollTo({ top: 0, behavior: "instant" });
+}
+function go(name) { history.pushState(null, "", name ? "#" + name : location.pathname); look(); }
 async function arrive() {
   const back = new URLSearchParams(location.hash.slice(1));
-  if (location.hash) history.replaceState(null, "", location.pathname);
+  if (!known()) history.replaceState(null, "", location.pathname);
+  look();
   if (/^[0-9a-f]{64}$/.test(back.get("game") || "")) { sessionStorage.game = back.get("game"); mode(false); say("로그인하면 게임으로 이어집니다.", true); }
   if (back.get("error")) say("구글 로그인을 마치지 못했습니다. 다시 해 주세요.");
   const token = back.get("access_token");
@@ -363,7 +398,8 @@ async function arrive() {
   await show();
 }
 // 이미 열린 이 창으로 게임이 다시 부를 수도 있다.
-addEventListener("hashchange", arrive);
+addEventListener("hashchange", () => known() ? look() : arrive());
+addEventListener("popstate", () => known() && look());
 arrive();
 ranking();
 loadEvent();
