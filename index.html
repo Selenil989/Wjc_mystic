@@ -4,20 +4,23 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>와장창 던전</title>
 <meta name="description" content="깜빵에서 함께 살아남는 PC 멀티플레이 게임. 가입하고 기록을 남기세요.">
-<meta name="theme-color" content="#15162b">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#e9ebf1">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1c1f30">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%2315162b' d='M0 0h32v32H0z'/%3E%3Cpath fill='%234fe3e0' d='M4 5l13-1-4 12z'/%3E%3Cpath fill='%23ffc96b' d='M20 4l8 6-12 7z'/%3E%3Cpath fill='%23f4f5fa' d='M15 20l13-7-3 15z'/%3E%3Cpath fill='%23c77dff' d='M4 11l7 8 10 9H5z'/%3E%3C/svg%3E">
+<script>if (localStorage.theme) document.documentElement.dataset.theme = localStorage.theme;</script>
 <link rel="stylesheet" href="style.css">
 <nav class="top"><a href="#" aria-current="page">홈</a><a href="#download">다운로드</a><a href="#guide">게임 안내</a><a class="to-event" href="#event">이벤트</a><a class="to-admin" href="#admin">운영자</a></nav>
+<button type="button" id="theme">밝은 화면</button>
 <main>
 <div id="home">
 <div class="hero">
-  <img class="glass" src="glass.svg" alt="">
+  <canvas class="glass" aria-hidden="true"></canvas>
   <div class="stage">
   <section>
     <h1 aria-label="와장창 던전"><span aria-hidden="true">와장창<br>던전</span><span aria-hidden="true">와장창<br>던전</span><span aria-hidden="true">와장창<br>던전</span><span aria-hidden="true">와장창<br>던전</span></h1>
     <p class="lead">라운드마다 몰려오는 적을 깜빵 안에서 함께 막아내는 PC 멀티플레이 게임입니다.</p>
   </section>
-  <section id="ranking">
+  <section id="ranking" class="tilt">
     <h2>랭킹</h2>
     <p id="no-rank">아직 기록이 없습니다.</p>
     <div class="scroll" tabindex="0" role="region" aria-label="랭킹 표">
@@ -27,7 +30,7 @@
     </table>
     </div>
   </section>
-  <section class="window paper">
+  <section class="window tilt">
     <form id="door">
       <div class="tabs">
         <button type="button" id="to-join" aria-pressed="true">회원가입</button>
@@ -87,7 +90,7 @@
 </div>
 <section id="files" hidden>
   <div class="head">
-    <img class="glass" src="glass.svg" alt="">
+    <canvas class="glass" data-zoom="1.5" aria-hidden="true"></canvas>
     <div>
     <h2>다운로드</h2>
     <div id="get">
@@ -96,12 +99,12 @@
     </div>
     </div>
   </div>
-  <div class="band paper sheet">
+  <div class="band sheet">
   <ol class="steps">
-    <li><span><a href="#">홈 화면</a>에서 가입합니다.</span></li>
-    <li>로그인하고 게임을 내려받습니다.</li>
-    <li>게임을 켜고 같은 계정으로 로그인합니다.</li>
-    <li>기록이 계정에 남아서, 다음에 들어와도 이어집니다.</li>
+    <li class="tilt"><span><a href="#">홈 화면</a>에서 가입합니다.</span></li>
+    <li class="tilt">로그인하고 게임을 내려받습니다.</li>
+    <li class="tilt">게임을 켜고 같은 계정으로 로그인합니다.</li>
+    <li class="tilt">기록이 계정에 남아서, 다음에 들어와도 이어집니다.</li>
   </ol>
     <div class="topic">
       <h3>설치와 시작</h3>
@@ -119,13 +122,13 @@
 </section>
 <section id="guide" hidden>
   <div class="head">
-    <img class="glass" src="glass.svg" alt="">
+    <canvas class="glass" data-zoom="1.5" aria-hidden="true"></canvas>
     <div>
     <h2>게임 안내</h2>
     <p>한 방에 최대 16명이 들어가 50라운드까지 버팁니다. 적을 막고, 쉬는 시간에 상인에게서 카드와 장비를 골라 강해지세요.</p>
     </div>
   </div>
-  <div class="band paper sheet">
+  <div class="band sheet">
     <div class="topic">
       <h3>조작</h3>
       <div>
@@ -200,6 +203,7 @@
 </section>
 </main>
 <footer><p><a href="privacy.html">개인정보처리방침</a></p><p>글꼴: <a href="fonts/gasoek-OFL.txt">Gasoek One</a>, <a href="fonts/body-OFL.txt">Pretendard</a></p></footer>
+<script src="glass.js"></script>
 <script src="config.js"></script>
 <script>
 const $ = id => document.getElementById(id), form = $("door"), NAME = /^([가-힣0-9]{2,12}|[A-Za-z0-9]{3,16})$/;
@@ -409,6 +413,11 @@ $("allow").onclick = async () => {
 $("google").onclick = () => location.assign(`${SITE.url}/auth/v1/authorize?provider=google&redirect_to=${encodeURIComponent(location.origin + location.pathname)}`);
 call("/auth/v1/settings").then(s => { $("google").hidden = !s.external.google; }, () => {});
 
+// 밝은 화면과 어두운 화면. 고르기 전에는 컴퓨터 설정을 따른다.
+const bright = matchMedia("(prefers-color-scheme: light)"), theme = () => document.documentElement.dataset.theme || (bright.matches ? "light" : "dark");
+const named = () => { $("theme").textContent = theme() === "dark" ? "밝은 화면" : "어두운 화면"; };
+$("theme").onclick = () => { document.documentElement.dataset.theme = localStorage.theme = theme() === "dark" ? "light" : "dark"; named(); dispatchEvent(new Event("theme")); };
+bright.addEventListener("change", named); named();
 // 화면은 주소 뒤의 이름으로 나뉜다. 랭킹, 이벤트, 운영자 화면은 홈 안에 있다.
 const SCREENS = { "": "home", ranking: "home", event: "home", admin: "home", download: "files", guide: "guide" };
 const at = () => location.hash.slice(1), known = () => Object.hasOwn(SCREENS, at());
