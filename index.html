@@ -59,6 +59,7 @@
     <div id="mine" hidden>
       <h2 id="my-name"></h2>
       <dl><div><dt>클리어 횟수</dt><dd id="clears"></dd></div><div><dt>최고 라운드</dt><dd id="best"></dd></div><div><dt>마지막 저장</dt><dd id="when"></dd></div></dl>
+      <p id="waiting" hidden>게임 다운로드는 운영자의 허가를 기다리는 중입니다.</p>
       <button class="quiet" id="leave">로그아웃</button>
     </div>
     <p id="say" role="status"></p>
@@ -72,6 +73,10 @@
     <div id="event-lists"></div>
   </section>
   <section id="admin" class="band" hidden>
+    <h2>운영자: 회원 허가</h2>
+    <p>체크한 회원만 게임을 받을 수 있습니다. 체크를 풀면 그때부터 받지 못합니다. 이미 받은 게임은 그대로 남습니다.</p>
+    <p id="members-say" role="status"></p>
+    <ul id="members"></ul>
     <h2>운영자: 버그 제보</h2>
     <label>보기 <select id="which">
       <option value="unsure">확인 필요</option><option value="new">검수 전</option><option value="valid">유효</option><option value="invalid">무효</option><option value="duplicate">중복</option><option value="all">전부</option>
@@ -95,14 +100,14 @@
     <h2>다운로드</h2>
     <div id="get">
       <button id="download" disabled>다운로드 준비 중</button>
-      <p id="about-file" role="status">윈도우 10, 11용 게임을 준비하고 있습니다. 준비되면 로그인한 회원이 받을 수 있습니다.</p>
+      <p id="about-file" role="status">윈도우 10, 11용 게임을 준비하고 있습니다. 준비되면 운영자가 허가한 회원이 받을 수 있습니다.</p>
     </div>
     </div>
   </div>
   <div class="band sheet">
   <ol class="steps">
     <li class="tilt"><span><a href="#">홈 화면</a>에서 가입합니다.</span></li>
-    <li class="tilt">로그인하고 게임을 내려받습니다.</li>
+    <li class="tilt">운영자가 허가하면 로그인하고 게임을 내려받습니다.</li>
     <li class="tilt">게임을 켜고 같은 계정으로 로그인합니다.</li>
     <li class="tilt">기록이 계정에 남아서, 다음에 들어와도 이어집니다.</li>
   </ol>
@@ -110,7 +115,7 @@
       <h3>설치와 시작</h3>
       <div>
     <ol>
-      <li>로그인하고 게임을 내려받아 압축을 풉니다. 압축 파일 안에서 바로 실행하면 켜지지 않을 수 있습니다.</li>
+      <li>운영자의 허가를 받은 뒤 로그인하고 게임을 내려받아 압축을 풉니다. 압축 파일 안에서 바로 실행하면 켜지지 않을 수 있습니다.</li>
       <li>푼 폴더에 든 "읽어주세요" 파일을 보고 게임을 켭니다. 윈도우가 막으면 "추가 정보", "실행"을 차례로 누르세요.</li>
       <li>로그인 창에 홈페이지의 이메일과 비밀번호를 넣습니다. 구글로 가입했다면 "구글 계정으로 로그인"을 누르고, 열린 인터넷 창의 확인 번호가 게임과 같을 때 허락하세요.</li>
       <li>첫 라운드 전에 "영웅 선택"에서 영웅을 고릅니다. 라운드가 시작되면 그 판이 끝날 때까지 바꿀 수 없습니다.</li>
@@ -239,11 +244,15 @@ function mode(join) {
   say("");
 }
 // 로그인은 이 탭에만 남는다.
-let file = null;
+let file = null, approved = false;
+const soon = $("about-file").textContent;
 const member = () => JSON.parse(sessionStorage.member || "null");
 function offer() {
-  if (!file?.ready) return;
-  $("download").disabled = false;
+  const waiting = !$("mine").hidden && !approved;
+  $("waiting").hidden = !waiting;
+  $("download").disabled = waiting || !file?.ready;
+  if (waiting) { $("download").textContent = "허가를 기다리는 중"; $("about-file").textContent = "운영자가 허가하면 여기서 게임을 받을 수 있습니다. 허가된 뒤에는 이 화면을 새로 고쳐 주세요."; return; }
+  if (!file?.ready) { $("download").textContent = "다운로드 준비 중"; $("about-file").textContent = soon; return; }
   $("download").textContent = $("mine").hidden ? "로그인하고 다운로드" : "게임 다운로드";
   const mb = file.size / 1048576;
   $("about-file").textContent = `윈도우 10, 11용, ${mb < 1024 ? Math.ceil(mb) + "MB" : (mb / 1024).toFixed(1) + "GB"}, ${new Date(file.at).toLocaleDateString("ko-KR")} 판`;
@@ -251,12 +260,14 @@ function offer() {
 $("download").onclick = async () => {
   if ($("mine").hidden) { sessionStorage.want = 1; go(""); if (!form.hidden) { mode(false); form.email.focus(); } return say("로그인하면 게임을 받을 수 있습니다.", true); }
   $("download").disabled = true;
+  let refused = false;
   try { location.assign((await call("/functions/v1/game-download", {}, member().token)).url); }
-  catch (e) { if (e.status === 401) { sessionStorage.want = 1; leave(); go(""); mode(false); say("다시 로그인하면 게임을 받을 수 있습니다."); } else $("about-file").textContent = words(e); }
+  catch (e) { if (e.status === 401) { sessionStorage.want = 1; leave(); go(""); mode(false); say("다시 로그인하면 게임을 받을 수 있습니다."); } else if (e.error === "not approved") refused = true; else $("about-file").textContent = words(e); }
   finally { $("download").disabled = false; }
+  if (refused) { approved = false; offer(); }
 };
 function enter(s) { sessionStorage.member = JSON.stringify({ token: s.access_token, id: s.user.id }); return show(); }
-function leave() { sessionStorage.removeItem("member"); $("mine").hidden = $("naming").hidden = $("game").hidden = true; $("admin").hidden = $("sure").hidden = true; $("reports").replaceChildren(); form.hidden = false; mark(); offer(); }
+function leave() { sessionStorage.removeItem("member"); $("mine").hidden = $("naming").hidden = $("game").hidden = true; $("admin").hidden = $("sure").hidden = true; $("reports").replaceChildren(); $("members").replaceChildren(); approved = false; form.hidden = false; mark(); offer(); }
 // 내 줄은 로그인하면 색이 바뀐다.
 function mark() { for (const tr of $("places").rows) tr.className = !$("mine").hidden && tr.cells[1].textContent === $("my-name").textContent ? "me" : ""; }
 async function ranking() {
@@ -286,8 +297,27 @@ async function admin() {
   try { $("admin").hidden = !await rpc("is_admin", {}); } catch { $("admin").hidden = true; }
   const called = sessionStorage.bugs; sessionStorage.removeItem("bugs");
   if (called) $("which").value = "unsure";
-  if (!$("admin").hidden) await reports();
+  if (!$("admin").hidden) await Promise.all([members(), reports()]);
   if (called && !$("admin").hidden) go("admin");
+}
+async function members() {
+  try {
+    const all = await rpc("member_list", {});
+    const count = () => { $("members-say").textContent = `기다리는 회원 ${all.filter(m => !m.approved_at).length}명, 허가한 회원 ${all.filter(m => m.approved_at).length}명`; };
+    $("members").replaceChildren(...all.map(m => {
+      const c = el("input"); c.type = "checkbox"; c.checked = !!m.approved_at; c.disabled = m.admin;
+      // 줄은 그대로 두고 수만 바꾼다. 누르는 중에 순서가 바뀌면 다른 회원을 누르게 된다.
+      c.onchange = async () => {
+        const ok = c.checked; c.disabled = true;
+        try { await rpc("approve_member", { member: m.id, ok }); m.approved_at = ok; count(); }
+        catch (e) { c.checked = !ok; $("members-say").textContent = `${m.name}: 바꾸지 못했습니다. ${adminWords(e)}`; }
+        finally { c.disabled = false; }
+      };
+      return el("li", null, el("label", null, c, el("span", null, el("b", m.name), m.admin ? " (운영자)" : "",
+        el("small", `${m.email}, ${m.provider === "google" ? "구글로 가입" : "이메일로 가입(본인 이메일인지 확인 안 됨)"}, ${time(m.joined)}`))));
+    }));
+    count();
+  } catch (e) { $("members-say").textContent = adminWords(e); }
 }
 async function reports() {
   try {
@@ -359,7 +389,7 @@ async function show() {
   const s = JSON.parse(sessionStorage.member || "null");
   if (!s) return;
   try {
-    const [me] = await call(`/rest/v1/profiles?select=name,records(best,clears,updated_at)&id=eq.${s.id}`, null, s.token);
+    const [me] = await call(`/rest/v1/profiles?select=name,approved_at,records(best,clears,updated_at)&id=eq.${s.id}`, null, s.token);
     form.hidden = true; $("naming").hidden = !!me;
     if (!me) return;
     const r = me.records;
@@ -367,6 +397,7 @@ async function show() {
     $("clears").textContent = (r ? r.clears : 0) + "회";
     $("best").textContent = r ? r.best : "아직 없음";
     $("when").textContent = r ? new Date(r.updated_at).toLocaleString("ko-KR", { dateStyle: "long", timeStyle: "short" }) : "게임에 로그인해서 한 판 해 보세요";
+    approved = !!me.approved_at;
     $("mine").hidden = false; asked(); mark(); offer(); admin();
     // 다운로드를 누르고 로그인하러 온 사람은 되돌려 보낸다.
     if (sessionStorage.want) { sessionStorage.removeItem("want"); if (!sessionStorage.game) go("download"); }
