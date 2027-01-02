@@ -58,3 +58,12 @@ button.portrait{display:block;min-width:0;height:auto;white-space:normal;align-s
 @media(max-width:32rem){.portraits{grid-template-columns:repeat(2,minmax(0,1fr))}.wear-grid{grid-template-columns:1fr}}
 button.portrait::before,button.portrait::after,.poses button::before,.poses button::after{content:none}
 .poses button{width:auto;font-size:.82rem;min-width:2.9rem;min-height:2.75rem}
+
+.route-map{display:block;position:relative;cursor:zoom-in}
+.route-map span{position:absolute;left:24%;top:56%;transform:translate(-50%,-50%);display:grid;place-items:center;background:#ffe080;color:#21162b;border:2px solid white;box-shadow:0 2px 7px #0009;border-radius:100%;width:clamp(20px,4vw,34px);aspect-ratio:1;font:bold clamp(13px,2vw,19px)/1 sans-serif}
+.route-map span+span{left:71%;top:25%}
+.collect{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,9.5rem),1fr));gap:.55rem;padding:0;margin:.8rem 0 1.6rem;list-style:none}
+.collect li{padding:.8rem .25rem;text-align:center;background:var(--panel);border:1px solid var(--line);border-radius:.65rem;margin:0;word-break:keep-all}
+.collect span{display:block;width:5rem;max-width:100%;aspect-ratio:1;margin:0 auto .4rem;background-image:url(images/wear.webp);background-size:1625.396825% 914.285714%;background-repeat:no-repeat}
+.collect small{display:block;color:var(--dim);font-size:.8rem;margin-top:.28rem}
+@media(max-width:35rem){.collect{grid-template-columns:repeat(2,minmax(0,1fr))}}

@@ -3,13 +3,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>패치 내역 · 와장창 던전</title>
-<meta name="description" content="와장창 던전 210의 로비 줄넘기, 가챠 보너스 길, 새 모습과 수정 사항을 확인하세요.">
+<meta name="description" content="와장창 던전 210의 로비 줄넘기, 가챠 보너스 길, 캐릭터와 치장 22종, 수정 사항을 확인하세요.">
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#e9ebf1">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1c1f30">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%2315162b' d='M0 0h32v32H0z'/%3E%3Cpath fill='%234fe3e0' d='M4 5l13-1-4 12z'/%3E%3Cpath fill='%23ffc96b' d='M20 4l8 6-12 7z'/%3E%3Cpath fill='%23f4f5fa' d='M15 20l13-7-3 15z'/%3E%3Cpath fill='%23c77dff' d='M4 11l7 8 10 9H5z'/%3E%3C/svg%3E">
 <script>if (localStorage.theme) document.documentElement.dataset.theme = localStorage.theme;</script>
 <link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="patch.css?v=210.3">
+<link rel="stylesheet" href="patch.css?v=210.4">
 <nav class="top" aria-label="메인 메뉴"><a href="index.html">홈</a><a href="index.html#download">다운로드</a><a href="index.html#guide">게임 안내</a><a href="#v210" aria-current="page">패치 내역</a></nav>
 <button type="button" id="theme">밝은 화면</button>
 <main id="v210">
@@ -39,8 +39,9 @@
 <section id="board">
   <p class="kicker">02　 /　 가챠</p>
   <h2>화살표 칸에서 보너스 길로</h2>
-  <p>새 가챠판 양옆의 화살표 칸에 정확히 멈추면 다음 주사위부터 보너스 길로 들어갑니다. 각 길에는 전설이 확정된 <b>별빛 상자 한 개</b>와 에픽이 확정된 <b>보랏빛 상자 두 개</b>가 있습니다.</p>
-  <figure><img src="images/dice-roll.png" width="1280" height="720" loading="lazy" alt="가챠판 위로 숫자 6이 나온 주사위와 빠르게, 건너뛰기 버튼"><figcaption>주사위 연출은 빠르게 보거나 건너뛸 수 있습니다.</figcaption></figure>
+  <p><b>① 왼쪽 아래</b> 또는 <b>② 오른쪽 위</b>의 노란 화살표에 정확히 멈추세요. 다음 주사위부터 바깥쪽 7칸을 따라갑니다. 화살표를 지나치면 안쪽 길로 계속 이동합니다.</p>
+  <figure><a class="route-map" href="images/bonus-board.png"><img src="images/bonus-board.png" width="1280" height="720" loading="lazy" alt="탈출 주사위판 전체 화면. 왼쪽 길은 아래에서 위로, 오른쪽 길은 위에서 아래로 이어집니다."><span aria-hidden="true">1</span><span aria-hidden="true">2</span></a><figcaption>양쪽 길의 네 번째 칸은 별이 달린 전설 상자입니다. 보라색 에픽 상자도 각 길에 두 개씩 있습니다. <a href="images/bonus-board.png">원본 크게 보기 ↗</a></figcaption></figure>
+  <p>상자에 멈춰야 보상을 받습니다. 해당 등급의 치장을 모두 모았다면 유리 조각을 받습니다.</p>
 </section>
 <section id="looks">
   <p class="kicker">03　 /　 캐릭터</p>
@@ -62,15 +63,118 @@
 <button type="button" class="portrait" aria-label="사이교우지 유유코 화서의 망령 크게 보기"><span class="hero-frame"><img src="images/look-16.jpg" width="2500" height="900" loading="lazy" alt=""></span><b>사이교우지 유유코</b><small>화서의 망령</small></button>
 <button type="button" class="portrait" aria-label="치르노 얼음의 요괴 크게 보기"><span class="hero-frame"><img src="images/look-20.jpg" width="2500" height="900" loading="lazy" alt=""></span><b>치르노</b><small>얼음의 요괴</small></button>
 <button type="button" class="portrait" aria-label="소라사키 히나 여름 풍경의 선도부장 크게 보기"><span class="hero-frame"><img src="images/look-41.jpg" width="2500" height="900" loading="lazy" alt=""></span><b>소라사키 히나</b><small>여름 풍경의 선도부장</small></button></div>
-  <h3 id="wear">치장을 얻자마자 바로 입기</h3>
-  <p>이번에 바뀐 부분은 치장을 얻었을 때의 연출과 착용 방식입니다. 기존 치장 93종은 그대로입니다. 획득 화면에서 ‘바로 입기’를 누르거나 나중에 치장 메뉴에서 바꿀 수 있습니다.</p>
-  <div class="wear-grid">
-<figure><a href="images/reward-silver-wings.png"><img src="images/reward-silver-wings.png" width="1280" height="720" loading="lazy" alt="전설 특수효과 · 은빛 날개 획득 화면"></a><figcaption>전설 특수효과 · 은빛 날개</figcaption></figure>
-<figure><a href="images/01-milky-way.png"><img src="images/01-milky-way.png" width="1280" height="720" loading="lazy" alt="전설 색상 스킨 · 은하수 획득 화면"></a><figcaption>전설 색상 스킨 · 은하수</figcaption></figure>
-<figure><a href="images/02-deep-sea.png"><img src="images/02-deep-sea.png" width="1280" height="720" loading="lazy" alt="에픽 색상 스킨 · 심해 획득 화면"></a><figcaption>에픽 색상 스킨 · 심해</figcaption></figure>
-<figure><a href="images/03-ten-rolls.png"><img src="images/03-ten-rolls.png" width="1280" height="720" loading="lazy" alt="10회 뽑기 · 물거품과 놀란 고양이 획득 화면"></a><figcaption>10회 뽑기 · 물거품과 놀란 고양이</figcaption></figure>
-  </div>
-
+</section>
+<section id="wear">
+  <p class="kicker">03　 /　 치장</p>
+  <h2>친구와 머리 장식, 발자국 22종</h2>
+  <p>209에서 추가된 치장 22종을 210에서도 만날 수 있습니다. 이제 획득 화면에서 <b>바로 입기</b>를 누르면 곧바로 착용합니다.</p>
+<h3>친구 9종</h3><ul class="collect">
+<li><span aria-hidden="true" style="background-position:46.67014% 50.00000%"></span><b>동네 비둘기</b><small>일반 · 탈출 주사위판</small></li>
+<li><span aria-hidden="true" style="background-position:53.32986% 50.00000%"></span><b>너굴맨</b><small>일반 · 탈출 주사위판</small></li>
+<li><span aria-hidden="true" style="background-position:59.98959% 50.00000%"></span><b>네모 로봇</b><small>레어 · 탈출 주사위판</small></li>
+<li><span aria-hidden="true" style="background-position:66.64932% 50.00000%"></span><b>멍멍 사쿠야</b><small>레어 · 탈출 주사위판</small></li>
+<li><span aria-hidden="true" style="background-position:73.30905% 50.00000%"></span><b>아기 고양이 정령</b><small>에픽 · 탈출 주사위판</small></li>
+<li><span aria-hidden="true" style="background-position:79.96878% 50.00000%"></span><b>통통 냥이</b><small>에픽 · 탈출 주사위판</small></li>
+<li><span aria-hidden="true" style="background-position:86.62851% 50.00000%"></span><b>토끼귀 방부</b><small>에픽 · 탈출 주사위판</small></li>
+<li><span aria-hidden="true" style="background-position:93.28824% 50.00000%"></span><b>도로롱</b><small>전설 · 탈출 주사위판</small></li>
+<li><span aria-hidden="true" style="background-position:99.94797% 50.00000%"></span><b>꼬마 청안백룡</b><small>전설 · 탈출 주사위판</small></li>
+</ul>
+<h3>머리 장식 6종</h3><ul class="collect">
+<li><span aria-hidden="true" style="background-position:0.05203% 62.47563%"></span><b>새싹</b><small>일반 · 탈출 주사위판</small></li>
+<li><span aria-hidden="true" style="background-position:6.71176% 62.47563%"></span><b>비구름</b><small>레어 · 탈출 주사위판</small></li>
+<li><span aria-hidden="true" style="background-position:13.37149% 62.47563%"></span><b>천사 고리</b><small>레어 · 탈출 주사위판</small></li>
+<li><span aria-hidden="true" style="background-position:20.03122% 62.47563%"></span><b>벚꽃 화관</b><small>에픽 · 탈출 주사위판</small></li>
+<li><span aria-hidden="true" style="background-position:26.69095% 62.47563%"></span><b>유리 조각 왕관</b><small>에픽 · 탈출 주사위판</small></li>
+<li><span aria-hidden="true" style="background-position:33.35068% 62.47563%"></span><b>별자리 고리</b><small>전설 · 탈출 주사위판</small></li>
+</ul>
+<h3>발자국 7종</h3><ul class="collect">
+<li><span aria-hidden="true" style="background-position:40.01041% 62.47563%"></span><b>고양이 발</b><small>일반 · 탈출 주사위판</small></li>
+<li><span aria-hidden="true" style="background-position:46.67014% 62.47563%"></span><b>네잎클로버</b><small>일반 · 탈출 주사위판</small></li>
+<li><span aria-hidden="true" style="background-position:53.32986% 62.47563%"></span><b>벚꽃잎</b><small>레어 · 탈출 주사위판</small></li>
+<li><span aria-hidden="true" style="background-position:59.98959% 62.47563%"></span><b>하트</b><small>레어 · 탈출 주사위판</small></li>
+<li><span aria-hidden="true" style="background-position:66.64932% 62.47563%"></span><b>음표</b><small>에픽 · 탈출 주사위판</small></li>
+<li><span aria-hidden="true" style="background-position:73.30905% 62.47563%"></span><b>눈꽃</b><small>에픽 · 탈출 주사위판</small></li>
+<li><span aria-hidden="true" style="background-position:79.96878% 62.47563%"></span><b>별빛</b><small>전설 · 탈출 주사위판</small></li>
+</ul>
+<details><summary>나머지 치장 71종 보기 · 특수효과, 색상, 아바타</summary>
+<h3>특수효과 20종</h3><ul class="collect">
+<li><span aria-hidden="true" style="background-position:86.62851% 25.04873%"></span><b>반딧불</b><small>일반 · 탈출 주사위판</small></li>
+<li><span aria-hidden="true" style="background-position:93.28824% 25.04873%"></span><b>별가루</b><small>일반 · 탈출 주사위판</small></li>
+<li><span aria-hidden="true" style="background-position:99.94797% 25.04873%"></span><b>은은한 달빛</b><small>일반 · 탈출 주사위판</small></li>
+<li><span aria-hidden="true" style="background-position:0.05203% 37.52437%"></span><b>물거품</b><small>일반 · 탈출 주사위판</small></li>
+<li><span aria-hidden="true" style="background-position:6.71176% 37.52437%"></span><b>보랏빛 소용돌이</b><small>레어 · 탈출 주사위판</small></li>
+<li><span aria-hidden="true" style="background-position:13.37149% 37.52437%"></span><b>푸른 물결</b><small>레어 · 탈출 주사위판</small></li>
+<li><span aria-hidden="true" style="background-position:20.03122% 37.52437%"></span><b>초록 바람</b><small>레어 · 탈출 주사위판</small></li>
+<li><span aria-hidden="true" style="background-position:26.69095% 37.52437%"></span><b>황금 고리</b><small>레어 · 탈출 주사위판</small></li>
+<li><span aria-hidden="true" style="background-position:33.35068% 37.52437%"></span><b>음양구</b><small>레어 · 탈출 주사위판</small></li>
+<li><span aria-hidden="true" style="background-position:40.01041% 37.52437%"></span><b>하얀 도깨비불</b><small>레어 · 탈출 주사위판</small></li>
+<li><span aria-hidden="true" style="background-position:46.67014% 37.52437%"></span><b>벚꽃 고리</b><small>에픽 · 탈출 주사위판</small></li>
+<li><span aria-hidden="true" style="background-position:53.32986% 37.52437%"></span><b>청록 마법진</b><small>에픽 · 탈출 주사위판</small></li>
+<li><span aria-hidden="true" style="background-position:59.98959% 37.52437%"></span><b>금빛 마법진</b><small>에픽 · 탈출 주사위판</small></li>
+<li><span aria-hidden="true" style="background-position:66.64932% 37.52437%"></span><b>별의 나선</b><small>에픽 · 탈출 주사위판</small></li>
+<li><span aria-hidden="true" style="background-position:73.30905% 37.52437%"></span><b>황금 기운</b><small>에픽 · 탈출 주사위판</small></li>
+<li><span aria-hidden="true" style="background-position:79.96878% 37.52437%"></span><b>칠흑의 날개</b><small>전설 · 탈출 주사위판</small></li>
+<li><span aria-hidden="true" style="background-position:86.62851% 37.52437%"></span><b>은빛 날개</b><small>전설 · 탈출 주사위판</small></li>
+<li><span aria-hidden="true" style="background-position:93.28824% 37.52437%"></span><b>보랏빛 날개</b><small>전설 · 탈출 주사위판</small></li>
+<li><span aria-hidden="true" style="background-position:99.94797% 37.52437%"></span><b>빛의 깃</b><small>전설 · 탈출 주사위판</small></li>
+<li><span aria-hidden="true" style="background-position:13.37149% 50.00000%"></span><b>지배자의 태양</b><small>랭킹 보상 · 1회 이상 클리어 후 랭킹 1위</small></li>
+</ul>
+<h3>색상 23종</h3><ul class="collect">
+<li><span aria-hidden="true" style="background-position:0.05203% 0.09747%"></span><b>벚꽃빛</b><small>일반 · 탈출 주사위판</small></li>
+<li><span aria-hidden="true" style="background-position:6.71176% 0.09747%"></span><b>하늘빛</b><small>일반 · 탈출 주사위판</small></li>
+<li><span aria-hidden="true" style="background-position:13.37149% 0.09747%"></span><b>새싹빛</b><small>일반 · 탈출 주사위판</small></li>
+<li><span aria-hidden="true" style="background-position:20.03122% 0.09747%"></span><b>레몬빛</b><small>일반 · 탈출 주사위판</small></li>
+<li><span aria-hidden="true" style="background-position:26.69095% 0.09747%"></span><b>라벤더</b><small>일반 · 탈출 주사위판</small></li>
+<li><span aria-hidden="true" style="background-position:33.35068% 0.09747%"></span><b>코코아</b><small>일반 · 탈출 주사위판</small></li>
+<li><span aria-hidden="true" style="background-position:40.01041% 0.09747%"></span><b>한밤중</b><small>레어 · 탈출 주사위판</small></li>
+<li><span aria-hidden="true" style="background-position:46.67014% 0.09747%"></span><b>살구 노을</b><small>레어 · 탈출 주사위판</small></li>
+<li><span aria-hidden="true" style="background-position:53.32986% 0.09747%"></span><b>민트 사탕</b><small>레어 · 탈출 주사위판</small></li>
+<li><span aria-hidden="true" style="background-position:59.98959% 0.09747%"></span><b>눈사람</b><small>레어 · 탈출 주사위판</small></li>
+<li><span aria-hidden="true" style="background-position:66.64932% 0.09747%"></span><b>먹물</b><small>레어 · 탈출 주사위판</small></li>
+<li><span aria-hidden="true" style="background-position:73.30905% 0.09747%"></span><b>용암</b><small>에픽 · 탈출 주사위판</small></li>
+<li><span aria-hidden="true" style="background-position:79.96878% 0.09747%"></span><b>심해</b><small>에픽 · 탈출 주사위판</small></li>
+<li><span aria-hidden="true" style="background-position:86.62851% 0.09747%"></span><b>독버섯</b><small>에픽 · 탈출 주사위판</small></li>
+<li><span aria-hidden="true" style="background-position:93.28824% 0.09747%"></span><b>네온사인</b><small>에픽 · 탈출 주사위판</small></li>
+<li><span aria-hidden="true" style="background-position:99.94797% 0.09747%"></span><b>황금 조각상</b><small>전설 · 탈출 주사위판</small></li>
+<li><span aria-hidden="true" style="background-position:0.05203% 12.57310%"></span><b>은하수</b><small>전설 · 탈출 주사위판</small></li>
+<li><span aria-hidden="true" style="background-position:6.71176% 12.57310%"></span><b>무지개</b><small>전설 · 탈출 주사위판</small></li>
+<li><span aria-hidden="true" style="background-position:6.71176% 50.00000%"></span><b>승자의 백금</b><small>랭킹 보상 · 1회 이상 클리어 후 랭킹 3위 이내</small></li>
+<li><span aria-hidden="true" style="background-position:20.03122% 50.00000%"></span><b>탈옥수의 주황</b><small>시즌 보상 · 시즌 패스 5단계</small></li>
+<li><span aria-hidden="true" style="background-position:26.69095% 50.00000%"></span><b>새벽 순찰</b><small>시즌 보상 · 시즌 패스 15단계</small></li>
+<li><span aria-hidden="true" style="background-position:33.35068% 50.00000%"></span><b>유리 조각</b><small>시즌 보상 · 시즌 패스 25단계</small></li>
+<li><span aria-hidden="true" style="background-position:40.01041% 50.00000%"></span><b>스테인드글라스</b><small>시즌 보상 · 시즌 패스 30단계</small></li>
+</ul>
+<h3>아바타 28종</h3><ul class="collect">
+<li><b>바람개비 모자</b><small>일반 · 탈출 주사위판</small></li>
+<li><b>놀란 고양이</b><small>일반 · 탈출 주사위판</small></li>
+<li><b>상자 고양이</b><small>일반 · 탈출 주사위판</small></li>
+<li><b>흰 고양이</b><small>일반 · 탈출 주사위판</small></li>
+<li><b>엄지 척 냥이</b><small>일반 · 탈출 주사위판</small></li>
+<li><b>방울 냥이</b><small>일반 · 탈출 주사위판</small></li>
+<li><b>갓 구운 식빵</b><small>일반 · 탈출 주사위판</small></li>
+<li><b>세모 식빵</b><small>일반 · 탈출 주사위판</small></li>
+<li><b>말똥말똥</b><small>일반 · 탈출 주사위판</small></li>
+<li><b>하트 토끼</b><small>일반 · 탈출 주사위판</small></li>
+<li><b>와인 한 잔</b><small>레어 · 탈출 주사위판</small></li>
+<li><b>입체 안경 토끼</b><small>레어 · 탈출 주사위판</small></li>
+<li><b>울먹 캬루</b><small>레어 · 탈출 주사위판</small></li>
+<li><b>충격의 캬루</b><small>레어 · 탈출 주사위판</small></li>
+<li><b>코앞의 고양이</b><small>레어 · 탈출 주사위판</small></li>
+<li><b>하트 눈빛</b><small>레어 · 탈출 주사위판</small></li>
+<li><b>하트 선물</b><small>레어 · 탈출 주사위판</small></li>
+<li><b>사랑 고백</b><small>레어 · 탈출 주사위판</small></li>
+<li><b>플랑드르</b><small>에픽 · 탈출 주사위판</small></li>
+<li><b>레밀리아</b><small>에픽 · 탈출 주사위판</small></li>
+<li><b>치르노</b><small>에픽 · 탈출 주사위판</small></li>
+<li><b>마도카</b><small>에픽 · 탈출 주사위판</small></li>
+<li><b>샤나</b><small>에픽 · 탈출 주사위판</small></li>
+<li><b>아쿠아</b><small>에픽 · 탈출 주사위판</small></li>
+<li><b>천사의 미소</b><small>전설 · 탈출 주사위판</small></li>
+<li><b>미쿠</b><small>전설 · 탈출 주사위판</small></li>
+<li><b>래빗 홀</b><small>전설 · 탈출 주사위판</small></li>
+<li><b>왕관의 미소</b><small>랭킹 보상 · 1회 이상 클리어 후 랭킹 10위 이내</small></li>
+</ul>
+</details>
 </section>
 <section id="battle">
   <p class="kicker">04　 /　 전투와 기록</p>
