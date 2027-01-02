@@ -123,7 +123,7 @@
     <h2>다운로드</h2>
     <div id="get">
       <button id="download" disabled>210 설치기 다운로드</button>
-      <p id="about-file" role="status">윈도우 10·11용 210 설치기(287,232바이트)입니다. 첫 설치는 Google Drive에서 기본 본체를 받고, 210에 추가되거나 바뀐 파일 약 67MB만 업데이트 서버에서 받습니다.</p>
+      <p id="about-file" role="status">윈도우 10·11용 210 설치기(294,400바이트)입니다. 첫 설치는 Google Drive에서 기본 본체를 받고, 210에 추가되거나 바뀐 파일 약 67MB만 업데이트 서버에서 받습니다.</p>
     </div>
     </div>
   </div>
@@ -142,6 +142,8 @@
     <ol>
       <li><b>209 이용자도 새 실행기가 필요합니다.</b> 게임을 완전히 종료하고, 승인된 계정으로 로그인한 뒤 “210 설치기 다운로드”를 누르세요.</li>
       <li>받은 <b>setup_210.exe</b>를 실행하세요. 윈도우가 차단하면 실행을 멈추고 운영자에게 알려 주세요.</li>
+      <li><b>설치할 드라이브와 폴더를 선택하세요.</b> 예를 들어 D:\Games를 고르면 D:\Games\와장창 던전에 설치됩니다. 처음 설치할 때는 약 2.7GiB 이상의 여유 공간이 필요합니다.</li>
+      <li>이어받거나 업데이트할 때는 기존 와장창 던전 폴더를 선택하세요. 최종 경로를 확인하고 ‘예’를 누르세요. 다른 위치를 고르려면 ‘아니요’를 누르세요.</li>
       <li>“와장창 던전을 설치합니다.”가 나오면 “확인”을 누르세요. 열린 홈페이지에서 로그인하고, 설치 창과 홈페이지의 확인 번호가 같을 때만 “허락”을 누르세요.</li>
       <li>받을 크기와 설치 위치를 확인하고 “예”를 누르세요. 다운로드가 중단되면 파일을 지우지 말고 새 설치기를 다시 실행하세요.</li>
       <li>Microsoft Visual C++ 구성 요소가 필요하다는 창이 나오면 "예"를 눌러 설치 파일을 받아 설치하고, 게임을 다시 켭니다.</li>
@@ -302,7 +304,7 @@ $("download").onclick = async () => {
   receiving = true; offer();
   let message = "";
   try {
-    const r = await fetch(SITE.url + "/functions/v1/game-setup-210-drive", {
+    const r = await fetch(SITE.url + "/functions/v1/game-setup-210-folder", {
       method: "POST", body: "{}", cache: "no-store", redirect: "error", credentials: "omit",
       headers: { apikey: SITE.key, "Content-Type": "application/json", Authorization: "Bearer " + user.token }
     });
@@ -311,9 +313,9 @@ $("download").onclick = async () => {
     if (r.status === 403) { approved = false; return; }
     if (r.status !== 200 || r.headers.get("Content-Type")?.split(";")[0].trim().toLowerCase() !== "application/octet-stream") throw Error();
     const data = await r.arrayBuffer();
-    if (data.byteLength !== 287232) throw Error();
+    if (data.byteLength !== 294400) throw Error();
     const digest = new Uint8Array(await crypto.subtle.digest("SHA-256", data));
-    if (Array.from(digest, b => b.toString(16).padStart(2, "0")).join("") !== "fe450b59d086a2f16d7c262977e42790fbc448219960d89ab4f09fe5cc33c868") throw Error();
+    if (Array.from(digest, b => b.toString(16).padStart(2, "0")).join("") !== "ae060ac054e9ebb72cc3913257f77ea786bdf30918f803e6de6b0eb1ebaf05d9") throw Error();
     if (!same()) return;
     const link = document.createElement("a");
     link.href = URL.createObjectURL(new Blob([data], { type: "application/octet-stream" }));
