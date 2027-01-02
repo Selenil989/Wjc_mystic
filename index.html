@@ -89,7 +89,7 @@
     <p>보낸 선물은 게임의 우편함으로 갑니다. 서버를 끄지 않아도 되고, 받는 회원이 접속해 있지 않아도 남아 있습니다.</p>
     <form id="gift">
       <label>받는 회원 <select name="member" required></select></label>
-      <label>보낼 것 <select name="kind"><option value="ticket">가챠권</option><option value="glass">유리 조각</option><option value="key">스킨 해금권</option></select></label>
+      <label>보낼 것 <select name="kind"><option value="ticket">주사위 (210 가챠권)</option><option value="glass">유리 조각</option><option value="key">스킨 해금권</option></select></label>
       <label>수량 <small>1부터 1000까지</small><input name="n" type="number" inputmode="numeric" min="1" max="1000" required></label>
       <label>짧은 글 <small>100자까지, 안 써도 됩니다</small><input name="words" maxlength="100" autocomplete="off"></label>
       <button class="small">보낼 내용 확인</button>
@@ -387,7 +387,7 @@ async function members() {
   } catch (e) { $("members-say").textContent = adminWords(e); }
 }
 // 선물: 보내기 전에 받는 사람과 수량을 다시 보인다. once가 같으면 몇 번을 눌러도 하나만 간다.
-const KINDS = { ticket: ["가챠권", "장"], glass: ["유리 조각", "개"], key: ["스킨 해금권", "장"] };
+const KINDS = { ticket: ["주사위 (210 가챠권)", "개"], glass: ["유리 조각", "개"], key: ["스킨 해금권", "장"] };
 const gifted = (kind, n) => `${KINDS[kind][0]} ${n}${KINDS[kind][1]}`;
 // 답을 못 들은 선물의 번호. 갔는지 모르니, 취소하거나 새로고침한 뒤에 같은 것을 보내도 같은 번호로 보낸다.
 const unsure = (g, once) => { const all = JSON.parse(sessionStorage.gifts || "{}"), key = `${g.member} ${g.kind} ${g.n}`; if (once !== undefined) { all[key] = once; sessionStorage.gifts = JSON.stringify(all); } return all[key]; };
