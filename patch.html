@@ -3,14 +3,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>패치 내역 · 와장창 던전</title>
-<meta name="description" content="와장창 던전 211.1 · Windows에서 오류 14001로 게임이 시작되지 않던 문제를 수정했습니다.">
+<meta name="description" content="와장창 던전 211.2 · 캐릭터 머리 위의 새 칭호가 전투 화면을 덜 가리도록 크기를 줄였습니다.">
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#e9ebf1">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1c1f30">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%2315162b' d='M0 0h32v32H0z'/%3E%3Cpath fill='%234fe3e0' d='M4 5l13-1-4 12z'/%3E%3Cpath fill='%23ffc96b' d='M20 4l8 6-12 7z'/%3E%3Cpath fill='%23f4f5fa' d='M15 20l13-7-3 15z'/%3E%3Cpath fill='%23c77dff' d='M4 11l7 8 10 9H5z'/%3E%3C/svg%3E">
 <script>if (localStorage.theme) document.documentElement.dataset.theme = localStorage.theme;</script>
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="patch.css?v=210.4">
-<nav class="top" aria-label="메인 메뉴"><a href="index.html">홈</a><a href="index.html#download">다운로드</a><a href="index.html#guide">게임 안내</a><a href="#v211.1" aria-current="page">패치 내역</a></nav>
+<nav class="top" aria-label="메인 메뉴"><a href="index.html">홈</a><a href="index.html#download">다운로드</a><a href="index.html#guide">게임 안내</a><a href="#v211.2" aria-current="page">패치 내역</a></nav>
 <button type="button" id="theme">밝은 화면</button>
 <main>
 <!--versions-->
@@ -21,34 +21,15 @@ html{scroll-padding-top:5rem}
 .patch-history select{max-width:62%;min-width:0;margin:0;cursor:pointer;border-radius:.48rem}
 .patch-history select:focus-visible{outline:2px solid var(--accent-text);outline-offset:2px}
 </style>
-<nav class="patch-history" aria-label="패치 내역 이동"><label for="patch-version">이전 패치</label><select id="patch-version"><option value="v211.1">211.1 · 최신</option><option value="v211">211</option><option value="v210">210</option></select></nav>
-<script>
-(()=>{
- const picker=document.getElementById('patch-version');
- const entries=Array.from(picker.options,o=>document.getElementById(o.value));
- const sync=()=>{
-   let i=0;
-   const edge=picker.parentElement.getBoundingClientRect().bottom+16;
-   while(i+1<entries.length && entries[i+1].getBoundingClientRect().top<=edge)i++;
-   if(document.activeElement!==picker)picker.selectedIndex=i;
- };
- picker.addEventListener('change',()=>{
-   const el=entries[picker.selectedIndex];
-   if(location.hash==='#'+el.id)el.scrollIntoView();
-   else location.hash=el.id;
- });
- picker.addEventListener('blur',sync);
- window.addEventListener('scroll',sync,{passive:true});
- window.addEventListener('pageshow',sync);
- window.addEventListener('resize',sync);
-})();
-</script>
+<nav class="patch-history" aria-label="패치 내역 이동"><label for="patch-version">서버 패치</label><select id="patch-version"><option value="211">211 · 최신</option><option value="210">210</option></select></nav>
 <!--/versions-->
-<header id="v211.1"><p class="kicker">와장창 던전　 /　 패치 내역</p><h1>업데이트 211.1</h1><p class="status">배포 완료</p><p class="intro">Windows에서 오류 14001로 게임이 시작되지 않던 문제를 수정했습니다.</p><nav class="jump"><a href="#install">설치 안내</a><a href="#v211">이전 업데이트</a><a href="#mail">우편 받기</a></nav></header>
+<article data-server="211"><header id="v211.2"><p class="kicker">와장창 던전　 /　 패치 내역</p><h1>업데이트 211.2</h1><p class="status">배포 완료</p><p class="intro">캐릭터 머리 위의 새 칭호가 전투 화면을 덜 가리도록 크기를 줄였습니다.</p><nav class="jump"><a href="#install">설치 안내</a><a href="#mail">우편 받기</a></nav></header>
+<section id="v211.2-1"><p class="kicker">01　 /　 211.2</p><h2>칭호 표시 조정</h2><p>장식 칭호의 글자와 테두리, 반짝임을 줄이고 닉네임과의 간격을 좁혔습니다. 기존 일반 칭호와 획득 알림은 그대로입니다.</p>
+</section>
+<header id="v211.1"><p class="kicker">와장창 던전　 /　 패치 내역</p><h1>업데이트 211.1</h1><p class="status">배포 완료</p><p class="intro">Windows에서 오류 14001로 게임이 시작되지 않던 문제를 수정했습니다.</p><nav class="jump"><a href="#install">설치 안내</a><a href="#mail">우편 받기</a></nav></header>
 <section id="v211.1-1"><p class="kicker">01　 /　 211.1</p><h2>다시 실행하는 방법</h2><p>오류 창을 닫고 와장창 던전 바로가기로 다시 실행하세요. 실행기가 수정된 파일을 받습니다. 백신을 끄거나 게임을 다시 설치할 필요가 없습니다.</p>
 </section>
-<aside aria-labelledby="install"><h2 id="install">211.1 설치 안내</h2><p>210 이상은 게임을 완전히 종료한 후 다시 실행하세요. 처음 설치하거나 209에서 넘어오면 <a href="index.html#download">홈페이지 설치기</a>에서 폴더를 선택하세요. Google Drive에서 기본 본체를 받고 변경분만 업데이트합니다.</p></aside>
-<header id="v211"><p class="kicker">와장창 던전　 /　 패치 내역</p><h1>업데이트 211</h1><p class="status">배포 완료</p><p class="intro">독이 닿는 범위를 확인하고, 가진 주사위만큼 한 번에 굴려 보세요. 시즌 패스에서는 받을 칭호와 색상 이름을 바로 확인할 수 있습니다.</p><nav class="jump"><a href="#install">설치 안내</a><a href="#v210">이전 업데이트</a><a href="#mail">우편 받기</a></nav></header>
+<header id="v211"><p class="kicker">와장창 던전　 /　 패치 내역</p><h1>업데이트 211</h1><p class="status">배포 완료</p><p class="intro">독이 닿는 범위를 확인하고, 가진 주사위만큼 한 번에 굴려 보세요. 시즌 패스에서는 받을 칭호와 색상 이름을 바로 확인할 수 있습니다.</p><nav class="jump"><a href="#install">설치 안내</a><a href="#mail">우편 받기</a></nav></header>
 <section id="v211-1"><p class="kicker">01　 /　 211</p><h2>점프 무적과 화면 정리</h2><p>던전에서 점프하면 1초간 무적입니다. 채팅창에 /청소를 입력하면 남은 시각 효과를 정리합니다. 준비 시간에는 메디슨이 남긴 인형도 정리할 수 있습니다. 5초마다 한 번 사용할 수 있습니다.</p>
 </section>
 <section id="v211-2"><p class="kicker">02　 /　 211</p><h2>메디슨의 독을 피하세요</h2><p>스씨 인형을 따라다니는 보라색 원 안에서는 0.5초마다 독이 한 번 쌓이고 최대 체력의 5%를 잃습니다. 원이 겹치면 인형마다 따로 계산됩니다. 인형이 약 10초 뒤 사라지도록 수명을 고쳤습니다.</p>
@@ -65,9 +46,8 @@ html{scroll-padding-top:5rem}
 <section id="v211-6"><p class="kicker">06　 /　 211</p><h2>엘키두와 도박 카드</h2><p>엘키두와 하타노 코코로에 당첨되면 가방에서 교환권을 사용하세요. 가방이 꽉 찼다면 발밑을 확인하세요. 엘키두의 변용은 다섯 번의 선택을 마친 뒤 초기화할 수 있습니다. 연타하면 다음 상점에서 선택창이 겹치던 문제를 고쳤습니다.</p>
 </section>
 <section id="v211-7"><p class="kicker">07　 /　 211</p><h2>상점과 전투</h2><p>가방이 가득 찼을 때 구매한 장비가 캐릭터 발밑에 놓입니다. 카드 선택창 하단이 잘리던 문제와 전멸 뒤 로비에서도 패배 음악이 반복되던 문제를 고쳤습니다. 플레이어와 보스의 공격·피격음, 버튼 효과음도 보강했습니다.</p>
-</section>
-
-<header id="v210">
+</section></article><!--server-end-->
+<article data-server="210" hidden><header id="v210">
   <p class="kicker">와장창 던전　 /　 패치 내역</p>
   <h1>업데이트 210</h1>
   <p class="status">배포 완료</p>
@@ -249,7 +229,8 @@ html{scroll-padding-top:5rem}
   </ul>
   <details><summary>아직 남아 있는 표시 문제</summary>
   <p>암흑 요정의 안개는 화면 가장자리만 어둡게 합니다. 세이아의 R 뒤에 민트색 공이 보이지 않거나 오리가미의 E에서 파란 공이 깜빡일 수 있습니다. 이치고의 첫 Q 검기는 조금 늦고 어둡게 보일 수 있습니다.</p></details>
-</section>
+</section></article><!--server-end-->
+<aside aria-labelledby="install"><h2 id="install">211.2 설치 안내</h2><p>210 이상은 게임을 완전히 종료한 후 다시 실행하세요. 처음 설치하거나 209에서 넘어오면 <a href="index.html#download">홈페이지 설치기</a>에서 폴더를 선택하세요. Google Drive에서 기본 본체를 받고 변경분만 업데이트합니다.</p></aside>
 <section id="mail">
   <p class="kicker">홈페이지　 /　 반영 완료</p>
   <h2>게임 우편함으로 선물을 받으세요</h2>
@@ -257,8 +238,37 @@ html{scroll-padding-top:5rem}
   <h3>동료에게 골드와 목재 보내기</h3>
   <p>라운드 준비 시간에 골드 또는 목재 숫자를 누르세요. 상인 화면에서는 오른쪽 위에 있습니다. 동료와 수량을 고르고 <b>보내기</b>를 누르세요. 보유량의 절반을 넘게 보낼 때는 길게 눌러야 합니다.</p>
 </section>
-<p class="end"><a href="#v211.1">맨 위로 ↑</a><a href="index.html">홈으로 돌아가기</a></p>
-</main>
+<p class="end"><a href="#v211.2">맨 위로 ↑</a><a href="index.html">홈으로 돌아가기</a></p>
+</main><!--server-script-->
+<script>
+(()=>{
+ const picker=document.getElementById('patch-version');
+ const groups=Array.from(document.querySelectorAll('article[data-server]'));
+ const topLinks=document.querySelectorAll('.top a[aria-current],.end a[href^="#v"]');
+ const first=group=>group.querySelector('header');
+ function select(group){
+   for(const entry of groups)entry.hidden=entry!==group;
+   picker.value=group.dataset.server;
+   for(const link of topLinks)link.hash=first(group).id;
+ }
+ function follow(){
+   const target=document.getElementById(location.hash.slice(1));
+   const group=target?.closest('article[data-server]');
+   if(group || !target)select(group||groups[0]);
+   if(target)target.scrollIntoView({behavior:'instant'});
+ }
+ picker.addEventListener('change',()=>{
+   const group=groups.find(entry=>entry.dataset.server===picker.value);
+   if(!group)return;
+   select(group);
+   location.hash=first(group).id;
+   first(group).scrollIntoView({behavior:'instant'});
+ });
+ window.addEventListener('hashchange',follow);
+ follow();
+})();
+</script>
+<!--/server-script-->
 <dialog id="preview" aria-labelledby="hero-name">
   <form method="dialog"><button class="small">닫기</button></form>
   <h2 id="hero-name"></h2>
