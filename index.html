@@ -10,7 +10,7 @@
 <script>if (localStorage.theme) document.documentElement.dataset.theme = localStorage.theme;</script>
 <link rel="stylesheet" href="style.css">
 <style>@media(max-width:42rem){.top{overflow-x:auto}.top a{font-size:clamp(.78rem,3.5vw,.95rem);padding-inline:.35rem}}</style>
-<nav class="top"><a href="#" aria-current="page">홈</a><a href="#download">다운로드</a><a href="#guide">게임 안내</a><a class="to-patch" href="patch.html#v210">패치 내역</a><a class="to-event" href="#event">이벤트</a><a class="to-admin" href="#admin">운영자</a></nav>
+<nav class="top"><a href="#" aria-current="page">홈</a><a href="#download">다운로드</a><a href="#guide">게임 안내</a><a class="to-patch" href="patch.html#v211">패치 내역</a><a class="to-event" href="#event">이벤트</a><a class="to-admin" href="#admin">운영자</a></nav>
 <button type="button" id="theme">밝은 화면</button>
 <main>
 <div id="home">
@@ -89,7 +89,7 @@
     <p>보낸 선물은 게임의 우편함으로 갑니다. 서버를 끄지 않아도 되고, 받는 회원이 접속해 있지 않아도 남아 있습니다.</p>
     <form id="gift">
       <label>받는 회원 <select name="member" required></select></label>
-      <label>보낼 것 <select name="kind"><option value="ticket">주사위 (210 가챠권)</option><option value="glass">유리 조각</option><option value="key">스킨 해금권</option></select></label>
+      <label>보낼 것 <select name="kind"><option value="ticket">주사위</option><option value="glass">유리 조각</option><option value="key">스킨 해금권</option></select></label>
       <label>수량 <small>1부터 1000까지</small><input name="n" type="number" inputmode="numeric" min="1" max="1000" required></label>
       <label>짧은 글 <small>100자까지, 안 써도 됩니다</small><input name="words" maxlength="100" autocomplete="off"></label>
       <button class="small">보낼 내용 확인</button>
@@ -122,26 +122,26 @@
     <div>
     <h2>다운로드</h2>
     <div id="get">
-      <button id="download" disabled>210 설치기 다운로드</button>
-      <p id="about-file" role="status">윈도우 10·11용 210 설치기(294,400바이트)입니다. 첫 설치는 Google Drive에서 기본 본체를 받고, 210에 추가되거나 바뀐 파일 약 67MB만 업데이트 서버에서 받습니다.</p>
+      <button id="download" disabled>211 설치기 다운로드</button>
+      <p id="about-file" role="status">윈도우 10·11용 211 설치기(294,400바이트)입니다. 첫 설치는 Google Drive에서 기본 본체를 받고, 추가되거나 바뀐 파일만 업데이트 서버에서 받습니다.</p>
     </div>
     </div>
   </div>
   <div class="band sheet">
   <ol class="steps">
     <li class="tilt"><span><a href="#">홈 화면</a>에서 가입합니다.</span></li>
-    <li class="tilt">운영자가 허가하면 로그인하고 210 설치기를 받습니다.</li>
+    <li class="tilt">운영자가 허가하면 로그인하고 211 설치기를 받습니다.</li>
     <li class="tilt">설치기를 실행하고 게임을 받은 뒤 같은 계정으로 로그인합니다.</li>
     <li class="tilt">기록이 계정에 남아서, 다음에 들어와도 이어집니다.</li>
   </ol>
     <div class="topic">
       <h3>설치와 시작</h3>
       <div>
-    <p><b>이미 210을 플레이 중이라면 다시 설치할 필요가 없습니다.</b></p>
+    <p><b>이미 210 이상을 플레이 중이라면 다시 설치할 필요가 없습니다.</b></p>
     <p>이전 설치기에서 다운로드가 느리거나 멈췄다면 설치기 창을 닫고 이 페이지에서 새 설치기를 받아 실행하세요. 기존 파일은 삭제하지 마세요.</p>
     <ol>
-      <li><b>209 이용자도 새 실행기가 필요합니다.</b> 게임을 완전히 종료하고, 승인된 계정으로 로그인한 뒤 “210 설치기 다운로드”를 누르세요.</li>
-      <li>받은 <b>setup_210.exe</b>를 실행하세요. 윈도우가 차단하면 실행을 멈추고 운영자에게 알려 주세요.</li>
+      <li><b>209 이용자도 새 실행기가 필요합니다.</b> 게임을 완전히 종료하고, 승인된 계정으로 로그인한 뒤 “211 설치기 다운로드”를 누르세요.</li>
+      <li>받은 <b>setup_211.exe</b>를 실행하세요. 윈도우가 차단하면 실행을 멈추고 운영자에게 알려 주세요.</li>
       <li><b>설치할 드라이브와 폴더를 선택하세요.</b> 예를 들어 D:\Games를 고르면 D:\Games\와장창 던전에 설치됩니다. 처음 설치할 때는 약 2.7GiB 이상의 여유 공간이 필요합니다.</li>
       <li>이어받거나 업데이트할 때는 기존 와장창 던전 폴더를 선택하세요. 최종 경로를 확인하고 ‘예’를 누르세요. 다른 위치를 고르려면 ‘아니요’를 누르세요.</li>
       <li>“와장창 던전을 설치합니다.”가 나오면 “확인”을 누르세요. 열린 홈페이지에서 로그인하고, 설치 창과 홈페이지의 확인 번호가 같을 때만 “허락”을 누르세요.</li>
@@ -292,7 +292,7 @@ function offer() {
   const waiting = signed && !approved;
   $("waiting").hidden = !waiting;
   $("download").disabled = waiting || receiving;
-  $("download").textContent = waiting ? "허가를 기다리는 중" : receiving ? "설치기 확인 중" : signed ? "210 설치기 다운로드" : "로그인하고 다운로드";
+  $("download").textContent = waiting ? "허가를 기다리는 중" : receiving ? "설치기 확인 중" : signed ? "211 설치기 다운로드" : "로그인하고 다운로드";
   $("about-file").textContent = waiting ? "운영자 허가 후 이 화면을 새로 고쳐 주세요." : setupInfo;
 }
 $("download").onclick = async () => {
@@ -319,10 +319,10 @@ $("download").onclick = async () => {
     if (!same()) return;
     const link = document.createElement("a");
     link.href = URL.createObjectURL(new Blob([data], { type: "application/octet-stream" }));
-    link.download = "setup_210.exe";
+    link.download = "setup_211.exe";
     document.body.append(link);
     try { link.click(); } finally { link.remove(); setTimeout(() => URL.revokeObjectURL(link.href), 60000); }
-    message = "설치기 확인을 마쳤습니다. 브라우저의 다운로드 목록에서 setup_210.exe를 확인하세요.";
+    message = "설치기 확인을 마쳤습니다. 브라우저의 다운로드 목록에서 setup_211.exe를 확인하세요.";
   } catch {
     message = "설치기를 확인하지 못해 저장하지 않았습니다. 잠시 뒤 다시 시도해 주세요.";
   } finally {
@@ -387,7 +387,7 @@ async function members() {
   } catch (e) { $("members-say").textContent = adminWords(e); }
 }
 // 선물: 보내기 전에 받는 사람과 수량을 다시 보인다. once가 같으면 몇 번을 눌러도 하나만 간다.
-const KINDS = { ticket: ["주사위 (210 가챠권)", "개"], glass: ["유리 조각", "개"], key: ["스킨 해금권", "장"] };
+const KINDS = { ticket: ["주사위", "개"], glass: ["유리 조각", "개"], key: ["스킨 해금권", "장"] };
 const gifted = (kind, n) => `${KINDS[kind][0]} ${n}${KINDS[kind][1]}`;
 // 답을 못 들은 선물의 번호. 갔는지 모르니, 취소하거나 새로고침한 뒤에 같은 것을 보내도 같은 번호로 보낸다.
 const unsure = (g, once) => { const all = JSON.parse(sessionStorage.gifts || "{}"), key = `${g.member} ${g.kind} ${g.n}`; if (once !== undefined) { all[key] = once; sessionStorage.gifts = JSON.stringify(all); } return all[key]; };
