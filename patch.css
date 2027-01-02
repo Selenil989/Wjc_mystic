@@ -1,0 +1,39 @@
+main { width:min(56rem, 100% - 2 * var(--side)); margin:auto; padding:8rem 0 6rem }
+header { padding:1rem 0 2rem }
+.kicker { color:var(--accent-text); font-size:.93rem; font-weight:750; margin-bottom:.8rem }
+h1 { font-size:clamp(2.45rem,8.5vw,5.65rem); line-height:1.15; max-width:100%; margin-bottom:1rem }
+.status { display:inline-block; padding:.2rem 1.15rem; background:var(--gold); color:var(--on); font-size:.95rem; font-weight:750; clip-path:polygon(.55rem 0,100% 0,calc(100% - .55rem) 100%,0 100%) }
+.intro { font-size:clamp(1.15rem,2.2vw,1.42rem); color:var(--text); max-width:40rem }
+.jump,.end { display:flex; flex-wrap:wrap; gap:.45rem 1.35rem; margin:1.3rem 0 0; max-width:none; font-weight:700; color:var(--accent-text) }
+.jump a,.end a { padding-block:.4rem }
+aside { padding:clamp(1.15rem,4vw,2.25rem); background:var(--panel); clip-path:var(--cut) }
+aside h2 { font-size:1.25rem; color:var(--gold-text) }
+aside > p:last-child,section > p:last-child,details > p:last-child { margin-bottom:0 }
+aside details { background:var(--raise); padding:0 .9rem }
+aside figure { margin:.5rem 0 1rem }
+section { padding:clamp(2rem,5vw,3.5rem) 0; border-bottom:1px solid var(--line) }
+h2 { font-size:clamp(1.5rem,3.45vw,2rem); margin-bottom:1rem; letter-spacing:-.025em }
+h3 { color:var(--mark); margin:1.6rem 0 .45rem; font-size:1.12rem }
+main p,li { max-width:46rem }
+b { color:var(--text) }
+kbd { display:inline-block; background:var(--panel); border:1px solid var(--edge); border-bottom-width:3px; border-radius:.32rem; padding:.1rem .45rem; font:bold .95rem/1.3 Body, sans-serif; color:var(--text) }
+figure { margin:1.7rem 0 0 }
+img { width:100%; height:auto; display:block; background:var(--raise) }
+figcaption { color:var(--dim); font-size:.93rem; padding-top:.6rem }
+dl { display:grid; grid-template-columns:max-content 1fr; gap:.7rem 1.5rem; margin:1.6rem 0 0; background:var(--panel); padding:1.3rem }
+dt { font-weight:750; color:var(--accent-text) }
+dd { margin:0 }
+ul { padding-left:1.25rem }
+li { padding:.22rem 0 .22rem .25rem }
+li::marker { color:var(--accent-text) }
+details { margin-top:1.5rem; padding:0 1.2rem; background:var(--panel) }
+details[open] { padding-bottom:1rem }
+summary { color:var(--gold-text); cursor:pointer; padding:.8rem 0; font-weight:700 }
+.end { justify-content:space-between }
+@media(max-width:42rem){
+  main { padding-top:5rem; padding-bottom:calc(6rem + env(safe-area-inset-bottom)) }
+  dl { display:block }
+  dd + dt { margin-top:1rem }
+  .top { overflow-x:auto }
+  .top a { font-size:clamp(.78rem,3.5vw,.95rem); padding-inline:.35rem }
+}

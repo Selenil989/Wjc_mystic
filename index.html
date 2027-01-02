@@ -9,7 +9,8 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%2315162b' d='M0 0h32v32H0z'/%3E%3Cpath fill='%234fe3e0' d='M4 5l13-1-4 12z'/%3E%3Cpath fill='%23ffc96b' d='M20 4l8 6-12 7z'/%3E%3Cpath fill='%23f4f5fa' d='M15 20l13-7-3 15z'/%3E%3Cpath fill='%23c77dff' d='M4 11l7 8 10 9H5z'/%3E%3C/svg%3E">
 <script>if (localStorage.theme) document.documentElement.dataset.theme = localStorage.theme;</script>
 <link rel="stylesheet" href="style.css">
-<nav class="top"><a href="#" aria-current="page">홈</a><a href="#download">다운로드</a><a href="#guide">게임 안내</a><a class="to-event" href="#event">이벤트</a><a class="to-admin" href="#admin">운영자</a></nav>
+<style>@media(max-width:42rem){.top{overflow-x:auto}.top a{font-size:clamp(.78rem,3.5vw,.95rem);padding-inline:.35rem}}</style>
+<nav class="top"><a href="#" aria-current="page">홈</a><a href="#download">다운로드</a><a href="#guide">게임 안내</a><a class="to-patch" href="patch.html#v210">패치 내역</a><a class="to-event" href="#event">이벤트</a><a class="to-admin" href="#admin">운영자</a></nav>
 <button type="button" id="theme">밝은 화면</button>
 <main>
 <div id="home">
@@ -543,7 +544,7 @@ const at = () => location.hash.slice(1), known = () => Object.hasOwn(SCREENS, at
 function look() {
   const shown = known() ? SCREENS[at()] : "home";
   for (const id of ["home", "files", "guide"]) $(id).hidden = id !== shown;
-  for (const a of document.querySelectorAll(".top a")) a.toggleAttribute("aria-current", a.hash.slice(1) === (shown === "home" ? "" : at()));
+  for (const a of document.querySelectorAll(".top a:not(.to-patch)")) a.toggleAttribute("aria-current", a.hash.slice(1) === (shown === "home" ? "" : at()));
   document.title = { home: "", files: "다운로드 - ", guide: "게임 안내 - " }[shown] + "와장창 던전";
   const spot = shown === "home" && at() && $(at());
   if (spot) spot.scrollIntoView(); else scrollTo({ top: 0, behavior: "instant" });

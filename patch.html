@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>패치 내역 · 와장창 던전</title>
+<meta name="description" content="와장창 던전 210의 로비 줄넘기, 가챠 보너스 길, 새 모습과 수정 사항을 확인하세요.">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#e9ebf1">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1c1f30">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%2315162b' d='M0 0h32v32H0z'/%3E%3Cpath fill='%234fe3e0' d='M4 5l13-1-4 12z'/%3E%3Cpath fill='%23ffc96b' d='M20 4l8 6-12 7z'/%3E%3Cpath fill='%23f4f5fa' d='M15 20l13-7-3 15z'/%3E%3Cpath fill='%23c77dff' d='M4 11l7 8 10 9H5z'/%3E%3C/svg%3E">
+<script>if (localStorage.theme) document.documentElement.dataset.theme = localStorage.theme;</script>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="patch.css">
+<nav class="top" aria-label="메인 메뉴"><a href="index.html">홈</a><a href="index.html#download">다운로드</a><a href="index.html#guide">게임 안내</a><a href="#v210" aria-current="page">패치 내역</a></nav>
+<button type="button" id="theme">밝은 화면</button>
+<main id="v210">
+<header>
+  <p class="kicker">와장창 던전　 /　 패치 내역</p>
+  <h1>업데이트 210</h1>
+  <p class="status">배포 예정</p>
+  <p class="intro">파티를 기다리는 동안 로비에서 줄넘기 한 판 어때요? 가챠판 양옆에는 전설 상자로 이어지는 새 길이 열립니다.</p>
+  <nav class="jump" aria-label="패치 내역 바로가기"><a href="#lobby">줄넘기</a><a href="#board">가챠</a><a href="#looks">새 모습</a><a href="#battle">전투와 기록</a><a href="#fixes">수정 사항</a></nav>
+</header>
+<aside aria-labelledby="install">
+  <h2 id="install">210 설치 안내</h2>
+  <p>210이 배포되면 게임을 완전히 종료하고 <a href="index.html#download">홈페이지 다운로드</a>에서 새 실행기를 설치해 주세요. 지금은 기존 209로 플레이할 수 있습니다.</p>
+  <details><summary>기존 실행기에 ‘새 판이 나왔습니다’가 뜬다면</summary>
+  <p>210 배포 후 아래 안내가 보이면 ‘홈페이지 열기’를 눌러 다운로드로 이동하세요.</p>
+  <figure><img src="images/update-209-to-210.png" width="1280" height="720" loading="lazy" alt="기존 209에서 210 서버에 접속할 때 나타나는 새 판 안내와 홈페이지 열기 버튼"></figure></details>
+</aside>
+<section id="lobby">
+  <p class="kicker">01　 /　 로비</p>
+  <h2>마지막까지 원판 위에 남으세요</h2>
+  <p>로비 바닥에 있는 원판 세 개 중 하나에 올라서면 줄넘기가 시작됩니다. 다른 파티의 친구도 함께할 수 있어요.</p>
+  <p>줄이 발밑에 닿기 전에 뛰어넘고, <b>마우스 왼쪽 버튼</b>으로 상대를 밀어내세요. 마지막 한 명이 이깁니다. 별도 보상이나 기록은 없습니다.</p>
+</section>
+<section id="board">
+  <p class="kicker">02　 /　 가챠</p>
+  <h2>화살표 칸에서 보너스 길로</h2>
+  <p>새 가챠판 양옆의 화살표 칸에 정확히 멈추면 다음 주사위부터 보너스 길로 들어갑니다. 각 길에는 전설이 확정된 <b>별빛 상자 한 개</b>와 에픽이 확정된 <b>보랏빛 상자 두 개</b>가 있습니다.</p>
+  <figure><img src="images/dice-roll.png" width="1280" height="720" loading="lazy" alt="가챠판 위로 숫자 6이 나온 주사위와 빠르게, 건너뛰기 버튼"><figcaption>주사위 연출은 빠르게 보거나 건너뛸 수 있습니다.</figcaption></figure>
+</section>
+<section id="looks">
+  <p class="kicker">03　 /　 캐릭터</p>
+  <h2>새로 고를 수 있는 모습 14개</h2>
+  <h3>바로 선택할 수 있는 모습 5개</h3>
+  <p>플랑드르(무시무시한 파동), 레밀리아(영원히 붉은 흡혈귀), 야에 사쿠라, 치르노(얼음의 자그마한 요정), 오리가미(사탄)</p>
+  <h3>각각 스킨 해금권 한 장으로 여는 모습 9개</h3>
+  <p>레밀리아(장미를 죽이는 카밀라), 이소상, 아마미야 코코로, 은하, 나나하라 후우코, 아로나&amp;프라나, 사이교우지 유유코, 치르노(얼음의 요괴), 소라사키 히나(여름)</p>
+  <h3>감정 표현과 카드 그림</h3>
+  <p><kbd>T</kbd>를 눌러 블랙소울, 이렘, 루미, 미쿠3, 스피키 감정 표현을 써 보세요. 카드 281장의 그림도 더 크게 볼 수 있습니다.</p>
+</section>
+<section id="battle">
+  <p class="kicker">04　 /　 전투와 기록</p>
+  <h2>시온을 쓰러뜨리면 이벤트전이 시작됩니다</h2>
+  <p>시온을 이긴 순간 클리어가 확정됩니다. 화면에 안내가 뜨고 15초가 지나면 동료끼리 서로 공격할 수 있습니다.</p>
+  <dl>
+    <dt>난이도 1~4</dt><dd>50라운드를 넘기면 클리어</dd>
+    <dt>난이도 5 이상</dt><dd>50라운드 이후 최종 보스 시온을 쓰러뜨리면 클리어</dd>
+    <dt>광란 모드</dt><dd>난이도와 관계없이 50라운드를 넘기면 클리어. 시온은 등장하지 않습니다.</dd>
+  </dl>
+</section>
+<section id="fixes">
+  <p class="kicker">05　 /　 오류 수정</p>
+  <h2>접속이 끊겨도 기록을 지킵니다</h2>
+  <ul>
+    <li>가챠 도중 연결이 끊겨 다시 시도해도 가챠권이 한 번만 차감됩니다.</li>
+    <li>연결이 끊긴 뒤 5분 동안은 파티가 달성한 라운드와 클리어, 업적, 카드 도감, 보스 처치 기록을 함께 받습니다.</li>
+    <li>광란 모드에서 실패한 라운드를 승리로 기록하던 문제를 고쳤습니다.</li>
+    <li>혼자 클리어한 뒤 ‘다시 하기’를 누르면 새 판이 준비됩니다.</li>
+    <li>쓰러진 동료가 있는데도 성진우 카드의 ‘일어나라!’가 실패하던 문제를 고쳤습니다.</li>
+    <li>파티를 떠난 사람이 ‘다시 하기’를 눌렀을 때 다른 파티가 로비로 이동하던 문제를 고쳤습니다.</li>
+    <li>파일을 읽는 동안 화면이 멈추던 현상을 일부 개선했습니다.</li>
+    <li>버그 제보에 이전 채팅 기록이 자동으로 첨부되지 않습니다. 화면에 보이는 대화는 스크린샷에 남을 수 있습니다.</li>
+    <li>캐릭터에 나타나던 청록색 얼룩을 없앴습니다.</li>
+  </ul>
+  <details><summary>아직 남아 있는 표시 문제</summary>
+  <p>암흑 요정의 안개는 화면 가장자리만 어둡게 합니다. 세이아의 R 뒤에 민트색 공이 보이지 않거나 오리가미의 E에서 파란 공이 깜빡일 수 있습니다. 이치고의 첫 Q 검기는 조금 늦고 어둡게 보일 수 있습니다.</p></details>
+</section>
+<section id="mail">
+  <p class="kicker">홈페이지　 /　 반영 완료</p>
+  <h2>게임 우편함으로 선물을 받으세요</h2>
+  <p>운영자가 홈페이지에서 가챠권, 유리 조각, 스킨 해금권을 보낼 수 있습니다. 게임에 접속하지 않은 동안 도착한 선물도 나중에 우편함에서 받을 수 있습니다.</p>
+</section>
+<p class="end"><a href="#v210">맨 위로 ↑</a><a href="index.html">홈으로 돌아가기</a></p>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const bright = matchMedia("(prefers-color-scheme: light)"), theme = () => document.documentElement.dataset.theme || (bright.matches ? "light" : "dark");
+const named = () => { $("theme").textContent = theme() === "dark" ? "밝은 화면" : "어두운 화면"; };
+$("theme").onclick = () => { document.documentElement.dataset.theme = localStorage.theme = theme() === "dark" ? "light" : "dark"; named(); dispatchEvent(new Event("theme")); };
+bright.addEventListener("change", named); named();
+</script>
+</html>
