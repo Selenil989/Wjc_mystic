@@ -3,14 +3,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>패치 내역 · 와장창 던전</title>
-<meta name="description" content="와장창 던전 211.5 · 버그 제보 창을 열 때 장비와 첨부 화면을 안전하게 확인합니다.">
+<meta name="description" content="와장창 던전 212 배포 예정 · 엘렌 조가 합류합니다. 보스 공격 범위와 전투 후 남는 효과, 장비 상점과 일일 퀘스트도 개선합니다.">
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#e9ebf1">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1c1f30">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%2315162b' d='M0 0h32v32H0z'/%3E%3Cpath fill='%234fe3e0' d='M4 5l13-1-4 12z'/%3E%3Cpath fill='%23ffc96b' d='M20 4l8 6-12 7z'/%3E%3Cpath fill='%23f4f5fa' d='M15 20l13-7-3 15z'/%3E%3Cpath fill='%23c77dff' d='M4 11l7 8 10 9H5z'/%3E%3C/svg%3E">
 <script>if (localStorage.theme) document.documentElement.dataset.theme = localStorage.theme;</script>
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="patch.css?v=210.4">
-<nav class="top" aria-label="메인 메뉴"><a href="index.html">홈</a><a href="index.html#download">다운로드</a><a href="index.html#guide">게임 안내</a><a href="#v211.5" aria-current="page">패치 내역</a></nav>
+<nav class="top" aria-label="메인 메뉴"><a href="index.html">홈</a><a href="index.html#download">다운로드</a><a href="index.html#guide">게임 안내</a><a href="#v212" aria-current="page">패치 내역</a></nav>
 <button type="button" id="theme">밝은 화면</button>
 <main>
 <!--versions-->
@@ -27,9 +27,28 @@ article h1.hotfix{font-size:clamp(1.6rem,5vw,3.25rem);margin-bottom:.65rem}
 .patch-history select{max-width:62%;min-width:0;margin:0;cursor:pointer;border-radius:.48rem}
 .patch-history select:focus-visible{outline:2px solid var(--accent-text);outline-offset:2px}
 </style>
-<nav class="patch-history" aria-label="패치 내역 이동"><label for="patch-version">서버 패치</label><select id="patch-version"><option value="211">211 · 최신</option><option value="210">210</option></select><div data-index="211"><a href="#v211.5">핫픽스 211.5 · 최신</a><a href="#v211.4">핫픽스 211.4</a><a href="#v211.3">핫픽스 211.3</a><a href="#v211.2">핫픽스 211.2</a><a href="#v211.1">핫픽스 211.1</a><a href="#v211">업데이트 211</a></div><div data-index="210" hidden><a href="#v210">업데이트 210</a></div></nav>
+<nav class="patch-history" aria-label="패치 내역 이동"><label for="patch-version">서버 패치</label><select id="patch-version"><option value="212">212 · 예정</option><option value="211">211 · 현재</option><option value="210">210</option></select><div data-index="212"><a href="#v212">업데이트 212 · 예정</a></div><div data-index="211" hidden><a href="#v211.5">핫픽스 211.5</a><a href="#v211.4">핫픽스 211.4</a><a href="#v211.3">핫픽스 211.3</a><a href="#v211.2">핫픽스 211.2</a><a href="#v211.1">핫픽스 211.1</a><a href="#v211">업데이트 211</a></div><div data-index="210" hidden><a href="#v210">업데이트 210</a></div></nav>
 <!--/versions-->
-<article data-server="211"><header id="v211.5"><p class="kicker">와장창 던전　 /　 패치 내역</p><h1 class="hotfix">핫픽스 211.5</h1><p class="status">배포 완료</p><p class="intro">버그 제보 창을 열 때 장비와 첨부 화면을 안전하게 확인합니다.</p><nav class="jump"><a href="#install">설치 안내</a><a href="#mail">우편 받기</a></nav></header>
+<!--pending-212--><article data-server="212"><header id="v212"><p class="kicker">와장창 던전　 /　 패치 내역</p><h1>업데이트 212</h1><p class="status">배포 예정 · 현재 플레이 버전은 211.5입니다</p><p class="intro">엘렌 조가 합류합니다. 보스 공격 범위와 전투 후 남는 효과, 장비 상점과 일일 퀘스트도 개선합니다.</p><nav class="jump"><a href="#v211.5">현재 핫픽스 211.5</a><a href="#mail">우편 받기</a></nav></header>
+<section id="v212-1"><p class="kicker">01　 /　 212</p><h2>엘렌 조 · 서리 지느러미</h2><p>적에게 빠르게 파고들어 서리로 발을 묶고 가위날로 베어내는 캐릭터입니다.</p>
+</section>
+<section id="v212-2"><p class="kicker">02　 /　 212</p><h2>키리토의 잔상 이동</h2><p>전용 카드를 얻은 뒤 E로 만든 잔상은 클릭해야 이동합니다. 마우스만 올려서는 이동하지 않습니다.</p>
+</section>
+<section id="v212-3"><p class="kicker">03　 /　 212</p><h2>암흑 요정의 시야 제한</h2><p>암흑 요정이 살아 있는 동안 화면이 어두워지며 8m 밖의 적이 보이지 않습니다. 암흑 면역이 있으면 시야가 유지됩니다.</p>
+</section>
+<section id="v212-4"><p class="kicker">04　 /　 212</p><h2>메디슨 멜랑콜리의 독과 소환물</h2><p>독이 퍼질 방향과 범위를 바닥에 미리 표시합니다. 다음 라운드를 준비할 때 퇴장한 인형과 시체가 화면에 남는 현상도 줄였습니다.</p>
+</section>
+<section id="v212-5"><p class="kicker">05　 /　 212</p><h2>보스 공격 예고와 잔여 효과</h2><p>여러 공격이 겹쳐도 서로 다른 예고가 지워지지 않도록 했습니다. 종료된 궤적과 부착 효과도 정리합니다.</p>
+</section>
+<section id="v212-6"><p class="kicker">06　 /　 212</p><h2>장비 상점</h2><p>상품을 하나씩 채우는 도중에 목록이 일부만 보이지 않도록 준비가 끝난 뒤 표시합니다.</p>
+</section>
+<section id="v212-7"><p class="kicker">07　 /　 212</p><h2>일일 퀘스트 · 방에서 30마리 처치</h2><p>같은 방에서 파티가 처치한 몬스터가 일일 퀘스트에 한 번씩 집계되도록 수정했습니다.</p>
+</section>
+<section id="v212-8"><p class="kicker">08　 /　 212</p><h2>외형과 무기 광택</h2><p>치르노의 보스 외형을 바로잡았습니다. 키아나는 의상과 망토를 제외하고 대검에만 무기 보상 광택이 적용됩니다.</p>
+</section>
+<section id="v212-9"><p class="kicker">09　 /　 212</p><h2>버그 제보 창 · 핫픽스 211.5 반영</h2><p>장비 칸이 비어 있을 때 제보 창을 열면 게임이 종료되던 문제를 수정했습니다. 화면을 첨부할 수 없어도 제보를 작성할 수 있습니다.</p>
+</section></article><!--server-end--><!--/pending-212-->
+<article data-server="211" hidden><header id="v211.5"><p class="kicker">와장창 던전　 /　 패치 내역</p><h1 class="hotfix">핫픽스 211.5</h1><p class="status">배포 완료</p><p class="intro">버그 제보 창을 열 때 장비와 첨부 화면을 안전하게 확인합니다.</p><nav class="jump"><a href="#install">설치 안내</a><a href="#mail">우편 받기</a></nav></header>
 <section id="v211.5-1"><p class="kicker">01　 /　 211.5</p><h2>버그 제보 창</h2><p>빈 장비 칸은 빈 칸으로 기록하며, 화면 데이터가 불완전할 때는 스크린샷을 빼고 제보를 작성할 수 있습니다.</p>
 </section>
 <header id="v211.4"><p class="kicker">와장창 던전　 /　 패치 내역</p><h1 class="hotfix">핫픽스 211.4</h1><p class="status">배포 완료</p><p class="intro">닉네임을 기준으로 칭호와 아바타 위치를 맞췄습니다.</p><nav class="jump"><a href="#install">설치 안내</a><a href="#mail">우편 받기</a></nav></header>
@@ -253,7 +272,7 @@ article h1.hotfix{font-size:clamp(1.6rem,5vw,3.25rem);margin-bottom:.65rem}
   <h3>동료에게 골드와 목재 보내기</h3>
   <p>라운드 준비 시간에 골드 또는 목재 숫자를 누르세요. 상인 화면에서는 오른쪽 위에 있습니다. 동료와 수량을 고르고 <b>보내기</b>를 누르세요. 보유량의 절반을 넘게 보낼 때는 길게 눌러야 합니다.</p>
 </section>
-<p class="end"><a href="#v211.5">맨 위로 ↑</a><a href="index.html">홈으로 돌아가기</a></p>
+<p class="end"><a href="#v212">맨 위로 ↑</a><a href="index.html">홈으로 돌아가기</a></p>
 </main><!--server-script-->
 <script>
 (()=>{
