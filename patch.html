@@ -3,14 +3,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>패치 내역 · 와장창 던전</title>
-<meta name="description" content="와장창 던전 211.2 · 캐릭터 머리 위의 새 칭호가 전투 화면을 덜 가리도록 크기를 줄였습니다.">
+<meta name="description" content="와장창 던전 211.3 · 머리 위 장식 칭호의 최대 너비를 줄였습니다.">
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#e9ebf1">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1c1f30">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%2315162b' d='M0 0h32v32H0z'/%3E%3Cpath fill='%234fe3e0' d='M4 5l13-1-4 12z'/%3E%3Cpath fill='%23ffc96b' d='M20 4l8 6-12 7z'/%3E%3Cpath fill='%23f4f5fa' d='M15 20l13-7-3 15z'/%3E%3Cpath fill='%23c77dff' d='M4 11l7 8 10 9H5z'/%3E%3C/svg%3E">
 <script>if (localStorage.theme) document.documentElement.dataset.theme = localStorage.theme;</script>
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="patch.css?v=210.4">
-<nav class="top" aria-label="메인 메뉴"><a href="index.html">홈</a><a href="index.html#download">다운로드</a><a href="index.html#guide">게임 안내</a><a href="#v211.2" aria-current="page">패치 내역</a></nav>
+<nav class="top" aria-label="메인 메뉴"><a href="index.html">홈</a><a href="index.html#download">다운로드</a><a href="index.html#guide">게임 안내</a><a href="#v211.3" aria-current="page">패치 내역</a></nav>
 <button type="button" id="theme">밝은 화면</button>
 <main>
 <!--versions-->
@@ -23,7 +23,10 @@ html{scroll-padding-top:5rem}
 </style>
 <nav class="patch-history" aria-label="패치 내역 이동"><label for="patch-version">서버 패치</label><select id="patch-version"><option value="211">211 · 최신</option><option value="210">210</option></select></nav>
 <!--/versions-->
-<article data-server="211"><header id="v211.2"><p class="kicker">와장창 던전　 /　 패치 내역</p><h1>업데이트 211.2</h1><p class="status">배포 완료</p><p class="intro">캐릭터 머리 위의 새 칭호가 전투 화면을 덜 가리도록 크기를 줄였습니다.</p><nav class="jump"><a href="#install">설치 안내</a><a href="#mail">우편 받기</a></nav></header>
+<article data-server="211"><header id="v211.3"><p class="kicker">와장창 던전　 /　 패치 내역</p><h1>업데이트 211.3</h1><p class="status">배포 완료</p><p class="intro">머리 위 장식 칭호의 최대 너비를 줄였습니다.</p><nav class="jump"><a href="#install">설치 안내</a><a href="#mail">우편 받기</a></nav></header>
+<section id="v211.3-1"><p class="kicker">01　 /　 211.3</p><h2>칭호 표시 조정</h2><p>랭킹 1위 칭호의 날개를 짧게 다듬고, 긴 이름에 따라 장식이 늘어나지 않도록 했습니다. 일반 칭호와 획득 알림은 그대로입니다.</p>
+</section>
+<header id="v211.2"><p class="kicker">와장창 던전　 /　 패치 내역</p><h1>업데이트 211.2</h1><p class="status">배포 완료</p><p class="intro">캐릭터 머리 위의 새 칭호가 전투 화면을 덜 가리도록 크기를 줄였습니다.</p><nav class="jump"><a href="#install">설치 안내</a><a href="#mail">우편 받기</a></nav></header>
 <section id="v211.2-1"><p class="kicker">01　 /　 211.2</p><h2>칭호 표시 조정</h2><p>장식 칭호의 글자와 테두리, 반짝임을 줄이고 닉네임과의 간격을 좁혔습니다. 기존 일반 칭호와 획득 알림은 그대로입니다.</p>
 </section>
 <header id="v211.1"><p class="kicker">와장창 던전　 /　 패치 내역</p><h1>업데이트 211.1</h1><p class="status">배포 완료</p><p class="intro">Windows에서 오류 14001로 게임이 시작되지 않던 문제를 수정했습니다.</p><nav class="jump"><a href="#install">설치 안내</a><a href="#mail">우편 받기</a></nav></header>
@@ -35,7 +38,7 @@ html{scroll-padding-top:5rem}
 <section id="v211-2"><p class="kicker">02　 /　 211</p><h2>메디슨의 독을 피하세요</h2><p>스씨 인형을 따라다니는 보라색 원 안에서는 0.5초마다 독이 한 번 쌓이고 최대 체력의 5%를 잃습니다. 원이 겹치면 인형마다 따로 계산됩니다. 인형이 약 10초 뒤 사라지도록 수명을 고쳤습니다.</p>
 <figure><img loading="lazy" src="images/v211-poison2.png" alt="스씨 인형의 반경 2m와 두 범위가 겹치는 예시"><figcaption>스씨 인형의 반경 2m와 두 범위가 겹치는 예시</figcaption></figure>
 </section>
-<section id="v211-3"><p class="kicker">03　 /　 211</p><h2>주사위는 한 번에 최대 10개</h2><p>가챠권이 빨간 주사위로 바뀌었습니다. 7개를 갖고 있으면 7번, 10개 이상이면 10번까지 연속으로 굴릴 수 있습니다. 달이 뜨면 10번 안에 전설을 확정으로 얻습니다.</p>
+<section id="v211-3"><p class="kicker">03　 /　 211</p><h2>주사위는 한 번에 최대 10개</h2><p>빨간 주사위를 굴려 보세요. 7개를 갖고 있으면 7번, 10개 이상이면 10번까지 연속으로 굴릴 수 있습니다. 달이 뜨면 10번 안에 전설을 확정으로 얻습니다.</p>
 <figure><img loading="lazy" src="images/v211-moon.png" alt="주사위 7개를 가진 상태에서 달이 뜬 예시"><figcaption>주사위 7개를 가진 상태에서 달이 뜬 예시</figcaption></figure>
 </section>
 <section id="v211-4"><p class="kicker">04　 /　 211</p><h2>로비와 시즌 패스</h2><p>줄넘기 장소를 로비 중앙 한 곳으로 모았습니다. 왼쪽 클릭으로 다른 참가자를 밀칠 수 있습니다. 시즌 패스 보상에 마우스를 올리면 설명이 표시됩니다.</p>
@@ -217,7 +220,7 @@ html{scroll-padding-top:5rem}
   <p class="kicker">05　 /　 오류 수정</p>
   <h2>접속이 끊겨도 기록을 지킵니다</h2>
   <ul>
-    <li>가챠 도중 연결이 끊겨 다시 시도해도 가챠권이 한 번만 차감됩니다.</li>
+    <li>주사위를 굴리다가 연결이 끊겨 다시 시도해도 주사위는 한 번만 차감됩니다.</li>
     <li>연결이 끊긴 뒤 5분 동안은 파티가 달성한 라운드와 클리어, 업적, 카드 도감, 보스 처치 기록을 함께 받습니다.</li>
     <li>광란 모드에서 실패한 라운드를 승리로 기록하던 문제를 고쳤습니다.</li>
     <li>혼자 클리어한 뒤 ‘다시 하기’를 누르면 새 판이 준비됩니다.</li>
@@ -230,15 +233,15 @@ html{scroll-padding-top:5rem}
   <details><summary>아직 남아 있는 표시 문제</summary>
   <p>암흑 요정의 안개는 화면 가장자리만 어둡게 합니다. 세이아의 R 뒤에 민트색 공이 보이지 않거나 오리가미의 E에서 파란 공이 깜빡일 수 있습니다. 이치고의 첫 Q 검기는 조금 늦고 어둡게 보일 수 있습니다.</p></details>
 </section></article><!--server-end-->
-<aside aria-labelledby="install"><h2 id="install">211.2 설치 안내</h2><p>210 이상은 게임을 완전히 종료한 후 다시 실행하세요. 처음 설치하거나 209에서 넘어오면 <a href="index.html#download">홈페이지 설치기</a>에서 폴더를 선택하세요. Google Drive에서 기본 본체를 받고 변경분만 업데이트합니다.</p></aside>
+<aside aria-labelledby="install"><h2 id="install">211.3 설치 안내</h2><p>210 이상은 게임을 완전히 종료한 후 다시 실행하세요. 처음 설치하거나 209에서 넘어오면 <a href="index.html#download">홈페이지 설치기</a>에서 폴더를 선택하세요. Google Drive에서 기본 본체를 받고 변경분만 업데이트합니다.</p></aside>
 <section id="mail">
   <p class="kicker">홈페이지　 /　 반영 완료</p>
   <h2>게임 우편함으로 선물을 받으세요</h2>
-  <p>회원으로 서버에 접속한 뒤 <kbd>Esc</kbd>를 누르세요. 닉네임 옆 <b>봉투 아이콘 → 우편함 → 받기</b>로 주사위(210의 가챠권), 유리 조각, 스킨 해금권을 받을 수 있습니다. 혼자 연습하거나 손님으로 접속하면 받을 수 없습니다.</p>
+  <p>회원으로 서버에 접속한 뒤 <kbd>Esc</kbd>를 누르세요. 닉네임 옆 <b>봉투 아이콘 → 우편함 → 받기</b>로 주사위, 유리 조각, 스킨 해금권을 받을 수 있습니다. 혼자 연습하거나 손님으로 접속하면 받을 수 없습니다.</p>
   <h3>동료에게 골드와 목재 보내기</h3>
   <p>라운드 준비 시간에 골드 또는 목재 숫자를 누르세요. 상인 화면에서는 오른쪽 위에 있습니다. 동료와 수량을 고르고 <b>보내기</b>를 누르세요. 보유량의 절반을 넘게 보낼 때는 길게 눌러야 합니다.</p>
 </section>
-<p class="end"><a href="#v211.2">맨 위로 ↑</a><a href="index.html">홈으로 돌아가기</a></p>
+<p class="end"><a href="#v211.3">맨 위로 ↑</a><a href="index.html">홈으로 돌아가기</a></p>
 </main><!--server-script-->
 <script>
 (()=>{
