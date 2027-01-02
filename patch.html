@@ -9,7 +9,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%2315162b' d='M0 0h32v32H0z'/%3E%3Cpath fill='%234fe3e0' d='M4 5l13-1-4 12z'/%3E%3Cpath fill='%23ffc96b' d='M20 4l8 6-12 7z'/%3E%3Cpath fill='%23f4f5fa' d='M15 20l13-7-3 15z'/%3E%3Cpath fill='%23c77dff' d='M4 11l7 8 10 9H5z'/%3E%3C/svg%3E">
 <script>if (localStorage.theme) document.documentElement.dataset.theme = localStorage.theme;</script>
 <link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="patch.css">
+<link rel="stylesheet" href="patch.css?v=210.3">
 <nav class="top" aria-label="메인 메뉴"><a href="index.html">홈</a><a href="index.html#download">다운로드</a><a href="index.html#guide">게임 안내</a><a href="#v210" aria-current="page">패치 내역</a></nav>
 <button type="button" id="theme">밝은 화면</button>
 <main id="v210">
@@ -18,7 +18,7 @@
   <h1>업데이트 210</h1>
   <p class="status">배포 완료</p>
   <p class="intro">파티를 기다리는 동안 로비에서 줄넘기 한 판 어때요? 가챠판 양옆에는 전설 상자로 이어지는 새 길이 열립니다.</p>
-  <nav class="jump" aria-label="패치 내역 바로가기"><a href="#lobby">줄넘기</a><a href="#board">가챠</a><a href="#looks">캐릭터와 스킨</a><a href="#battle">전투와 기록</a><a href="#fixes">수정 사항</a></nav>
+  <nav class="jump" aria-label="패치 내역 바로가기"><a href="#lobby">줄넘기</a><a href="#board">가챠</a><a href="#looks">캐릭터와 스킨</a><a href="#wear">치장</a><a href="#battle">전투와 기록</a><a href="#fixes">수정 사항</a></nav>
 </header>
 <aside aria-labelledby="install">
   <h2 id="install">210 설치 안내</h2>
@@ -33,7 +33,7 @@
   <h2>마지막까지 원판 위에 남으세요</h2>
   <p>로비 바닥에 있는 원판 세 개 중 하나에 올라서면 줄넘기가 시작됩니다. 다른 파티의 친구도 함께할 수 있어요.</p>
   <p>줄이 발밑에 닿기 전에 뛰어넘고, <b>마우스 왼쪽 버튼</b>으로 상대를 밀어내세요. 마지막 한 명이 이깁니다. 별도 보상이나 기록은 없습니다.</p>
-  <figure><img src="images/lobby-jump.png" width="640" height="360" loading="lazy" alt="로비 바닥의 푸른 원판과 줄넘기 안내"><figcaption>로비에서 파란 원 안으로 들어가면 줄넘기가 시작됩니다.</figcaption></figure>
+  <figure><video id="rope" muted playsinline loop controls preload="metadata" poster="images/lobby-jump.png" width="1280" height="720" src="images/hop.mp4" aria-label="열두 명이 로비에서 줄넘기를 하는 장면"></video><figcaption>열두 명이 함께한 로비 줄넘기 · <a href="images/hop.gif">GIF로 보기</a></figcaption></figure>
 </section>
 <section id="board">
   <p class="kicker">02　 /　 가챠</p>
@@ -44,15 +44,32 @@
 <section id="looks">
   <p class="kicker">03　 /　 캐릭터</p>
   <h2>캐릭터 35명 전원 선택 가능</h2>
-  <h3>스킨 14종 추가 · 바로 선택 가능한 5종</h3>
-  <p>플랑드르(무시무시한 파동), 레밀리아(영원히 붉은 흡혈귀), 야에 사쿠라, 치르노(얼음의 자그마한 요정), 오리가미(사탄)</p>
-  <h3>한 종류당 스킨 해금권 한 장이 필요한 9종</h3>
-  <p>레밀리아(장미를 죽이는 카밀라), 이소상, 아마미야 코코로, 은하, 나나하라 후우코, 아로나&amp;프라나, 사이교우지 유유코, 치르노(얼음의 요괴), 소라사키 히나(여름)</p>
-  <figure><img src="images/look-galaxy.png" width="1400" height="700" loading="lazy" alt="은하의 앞모습과 뒷모습"><figcaption>스킨 해금권 한 장으로 선택할 수 있는 은하의 앞모습과 뒷모습입니다.</figcaption></figure>
-  <h3>치장을 얻자마자 바로 입기</h3>
-  <figure><img src="images/reward-silver-wings.png" width="1280" height="720" loading="lazy" alt="전설 치장 은빛 날개를 얻은 화면과 바로 입기 버튼"><figcaption>전설 치장 ‘은빛 날개’를 획득한 모습입니다. ‘바로 입기’를 누르면 곧바로 착용하고, 나중에 치장 메뉴에서 바꿀 수 있습니다.</figcaption></figure>
-  <h3>감정 표현과 카드 그림</h3>
-  <p><kbd>T</kbd>를 눌러 블랙소울, 이렘, 루미, 미쿠3, 스피키 감정 표현을 써 보세요. 카드 281장의 그림도 더 크게 볼 수 있습니다.</p>
+  <p>기본 캐릭터 35명은 해금권 없이 선택할 수 있습니다. 이번에 열린 스킨 14종은 같은 캐릭터의 스킬과 능력치를 그대로 사용합니다. 아이콘을 누르면 다섯 장면을 크게 볼 수 있습니다.</p>
+  <h3>바로 선택할 수 있는 스킨 5종</h3>
+<div class="portraits"><button type="button" class="portrait" aria-label="플랑드르 스칼렛 무시무시한 파동 크게 보기"><span class="hero-frame"><img src="images/look-01.jpg" width="2500" height="900" loading="lazy" alt=""></span><b>플랑드르 스칼렛</b><small>무시무시한 파동</small></button>
+<button type="button" class="portrait" aria-label="레밀리아 스칼렛 영원히 붉은 흡혈귀 크게 보기"><span class="hero-frame"><img src="images/look-05.jpg" width="2500" height="900" loading="lazy" alt=""></span><b>레밀리아 스칼렛</b><small>영원히 붉은 흡혈귀</small></button>
+<button type="button" class="portrait" aria-label="야에 사쿠라 역신 무녀 크게 보기"><span class="hero-frame"><img src="images/look-08.jpg" width="2500" height="900" loading="lazy" alt=""></span><b>야에 사쿠라</b><small>역신 무녀</small></button>
+<button type="button" class="portrait" aria-label="치르노 얼음의 자그마한 요정 크게 보기"><span class="hero-frame"><img src="images/look-21.jpg" width="2500" height="900" loading="lazy" alt=""></span><b>치르노</b><small>얼음의 자그마한 요정</small></button>
+<button type="button" class="portrait" aria-label="토비이치 오리가미 사탄 크게 보기"><span class="hero-frame"><img src="images/look-24.jpg" width="2500" height="900" loading="lazy" alt=""></span><b>토비이치 오리가미</b><small>사탄</small></button></div>
+  <h3>스킨 해금권이 한 장씩 필요한 9종</h3>
+<div class="portraits"><button type="button" class="portrait" aria-label="레밀리아 스칼렛 장미를 죽이는 카밀라 크게 보기"><span class="hero-frame"><img src="images/look-04.jpg" width="2500" height="900" loading="lazy" alt=""></span><b>레밀리아 스칼렛</b><small>장미를 죽이는 카밀라</small></button>
+<button type="button" class="portrait" aria-label="이소상 옥기사·월흔 크게 보기"><span class="hero-frame"><img src="images/look-07.jpg" width="2500" height="900" loading="lazy" alt=""></span><b>이소상</b><small>옥기사·월흔</small></button>
+<button type="button" class="portrait" aria-label="아마미야 코코로 아먀먀 크게 보기"><span class="hero-frame"><img src="images/look-11.jpg" width="2500" height="900" loading="lazy" alt=""></span><b>아마미야 코코로</b><small>아먀먀</small></button>
+<button type="button" class="portrait" aria-label="은하 심부름꾼 크게 보기"><span class="hero-frame"><img src="images/look-12.jpg" width="2500" height="900" loading="lazy" alt=""></span><b>은하</b><small>심부름꾼</small></button>
+<button type="button" class="portrait" aria-label="나나하라 후우코 고양이 신 크게 보기"><span class="hero-frame"><img src="images/look-13.jpg" width="2500" height="900" loading="lazy" alt=""></span><b>나나하라 후우코</b><small>고양이 신</small></button>
+<button type="button" class="portrait" aria-label="아로나&amp;프라나 무지갯빛의 궤적 크게 보기"><span class="hero-frame"><img src="images/look-14.jpg" width="2500" height="900" loading="lazy" alt=""></span><b>아로나&amp;프라나</b><small>무지갯빛의 궤적</small></button>
+<button type="button" class="portrait" aria-label="사이교우지 유유코 화서의 망령 크게 보기"><span class="hero-frame"><img src="images/look-16.jpg" width="2500" height="900" loading="lazy" alt=""></span><b>사이교우지 유유코</b><small>화서의 망령</small></button>
+<button type="button" class="portrait" aria-label="치르노 얼음의 요괴 크게 보기"><span class="hero-frame"><img src="images/look-20.jpg" width="2500" height="900" loading="lazy" alt=""></span><b>치르노</b><small>얼음의 요괴</small></button>
+<button type="button" class="portrait" aria-label="소라사키 히나 여름 풍경의 선도부장 크게 보기"><span class="hero-frame"><img src="images/look-41.jpg" width="2500" height="900" loading="lazy" alt=""></span><b>소라사키 히나</b><small>여름 풍경의 선도부장</small></button></div>
+  <h3 id="wear">치장을 얻자마자 바로 입기</h3>
+  <p>이번에 바뀐 부분은 치장을 얻었을 때의 연출과 착용 방식입니다. 기존 치장 93종은 그대로입니다. 획득 화면에서 ‘바로 입기’를 누르거나 나중에 치장 메뉴에서 바꿀 수 있습니다.</p>
+  <div class="wear-grid">
+<figure><a href="images/reward-silver-wings.png"><img src="images/reward-silver-wings.png" width="1280" height="720" loading="lazy" alt="전설 특수효과 · 은빛 날개 획득 화면"></a><figcaption>전설 특수효과 · 은빛 날개</figcaption></figure>
+<figure><a href="images/01-milky-way.png"><img src="images/01-milky-way.png" width="1280" height="720" loading="lazy" alt="전설 색상 스킨 · 은하수 획득 화면"></a><figcaption>전설 색상 스킨 · 은하수</figcaption></figure>
+<figure><a href="images/02-deep-sea.png"><img src="images/02-deep-sea.png" width="1280" height="720" loading="lazy" alt="에픽 색상 스킨 · 심해 획득 화면"></a><figcaption>에픽 색상 스킨 · 심해</figcaption></figure>
+<figure><a href="images/03-ten-rolls.png"><img src="images/03-ten-rolls.png" width="1280" height="720" loading="lazy" alt="10회 뽑기 · 물거품과 놀란 고양이 획득 화면"></a><figcaption>10회 뽑기 · 물거품과 놀란 고양이</figcaption></figure>
+  </div>
+
 </section>
 <section id="battle">
   <p class="kicker">04　 /　 전투와 기록</p>
@@ -88,11 +105,33 @@
 </section>
 <p class="end"><a href="#v210">맨 위로 ↑</a><a href="index.html">홈으로 돌아가기</a></p>
 </main>
+<dialog id="preview" aria-labelledby="hero-name">
+  <form method="dialog"><button class="small">닫기</button></form>
+  <h2 id="hero-name"></h2>
+  <div class="hero-frame"><img id="pose" alt=""></div>
+  <div class="poses" aria-label="동작 선택"></div>
+</dialog>
 <script>
 const $ = id => document.getElementById(id);
 const bright = matchMedia("(prefers-color-scheme: light)"), theme = () => document.documentElement.dataset.theme || (bright.matches ? "light" : "dark");
 const named = () => { $("theme").textContent = theme() === "dark" ? "밝은 화면" : "어두운 화면"; };
 $("theme").onclick = () => { document.documentElement.dataset.theme = localStorage.theme = theme() === "dark" ? "light" : "dark"; named(); dispatchEvent(new Event("theme")); };
 bright.addEventListener("change", named); named();
+const preview=$('preview'), pose=$('pose');
+const labels=['장면 1','장면 2','장면 3','장면 4','장면 5'];
+function choose(i){
+  pose.style.transform='translate('+(-20*i)+'%,-50%)';
+  pose.alt=$('hero-name').textContent+' · '+labels[i];
+  [...preview.querySelector('.poses').children].forEach((b,j)=>b.setAttribute('aria-pressed',String(j===i)));
+}
+labels.forEach((label,i)=>{
+  const b=document.createElement('button');b.type='button';b.textContent=label;b.onclick=()=>choose(i);preview.querySelector('.poses').append(b);
+});
+document.querySelectorAll('.portrait').forEach(b=>b.onclick=()=>{
+  $('hero-name').textContent=b.querySelector('b').textContent+' · '+b.querySelector('small').textContent;
+  pose.src=b.querySelector('img').src;choose(0);preview.showModal();
+});
+preview.onclick=e=>{if(e.target===preview && (e.clientX<preview.getBoundingClientRect().left || e.clientX>preview.getBoundingClientRect().right))preview.close()};
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches)$('rope').play().catch(()=>{});
 </script>
 </html>
