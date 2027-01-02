@@ -84,6 +84,21 @@
     <p>체크한 회원만 게임을 받을 수 있습니다. 체크를 풀면 그때부터 받지 못합니다. 이미 받은 게임은 그대로 남습니다.</p>
     <p id="members-say" role="status"></p>
     <ul id="members"></ul>
+    <h2>운영자: 선물 보내기</h2>
+    <p>보낸 선물은 게임의 우편함으로 갑니다. 서버를 끄지 않아도 되고, 받는 회원이 접속해 있지 않아도 남아 있습니다.</p>
+    <form id="gift">
+      <label>받는 회원 <select name="member" required></select></label>
+      <label>보낼 것 <select name="kind"><option value="ticket">가챠권</option><option value="glass">유리 조각</option><option value="key">스킨 해금권</option></select></label>
+      <label>수량 <small>1부터 1000까지</small><input name="n" type="number" inputmode="numeric" min="1" max="1000" required></label>
+      <label>짧은 글 <small>100자까지, 안 써도 됩니다</small><input name="words" maxlength="100" autocomplete="off"></label>
+      <button class="small">보낼 내용 확인</button>
+    </form>
+    <div id="gift-sure" hidden>
+      <p id="gift-what"></p>
+      <button class="small" id="gift-now">보내기</button> <button class="quiet small" id="gift-not">취소</button>
+    </div>
+    <p id="gift-say" role="status"></p>
+    <details id="gifts-open"><summary>보낸 기록</summary><ul id="gifts"></ul></details>
     <h2>운영자: 버그 제보</h2>
     <label>보기 <select id="which">
       <option value="all">전부</option><option value="new">검수 전</option><option value="unsure">확인 필요</option><option value="valid">유효</option><option value="invalid">무효</option><option value="duplicate">중복</option>
@@ -286,7 +301,7 @@ $("download").onclick = async () => {
   if (refused) { approved = false; offer(); }
 };
 function enter(s) { sessionStorage.member = JSON.stringify({ token: s.access_token, id: s.user.id }); return show(); }
-function leave() { sessionStorage.removeItem("member"); $("mine").hidden = $("naming").hidden = $("game").hidden = true; $("admin").hidden = $("sure").hidden = true; $("reports").replaceChildren(); $("members").replaceChildren(); approved = false; $("renaming").reset(); $("rename").open = false; form.hidden = false; mark(); offer(); }
+function leave() { sessionStorage.removeItem("member"); $("mine").hidden = $("naming").hidden = $("game").hidden = true; $("admin").hidden = $("sure").hidden = true; $("reports").replaceChildren(); $("members").replaceChildren(); $("gifts").replaceChildren(); $("gift").reset(); asking(null); $("gift-say").textContent = ""; approved = false; $("renaming").reset(); $("rename").open = false; form.hidden = false; mark(); offer(); }
 // 내 줄은 로그인하면 색이 바뀐다.
 function mark() { for (const tr of $("places").rows) tr.className = !$("mine").hidden && tr.cells[1].textContent === $("my-name").textContent ? "me" : ""; }
 async function ranking() {
@@ -317,12 +332,14 @@ async function admin() {
   try { $("admin").hidden = !await rpc("is_admin", {}); } catch { $("admin").hidden = true; }
   const called = sessionStorage.bugs; sessionStorage.removeItem("bugs");
   if (called) $("which").value = "unsure";
-  if (!$("admin").hidden) await Promise.all([members(), reports()]);
+  if (!$("admin").hidden) await Promise.all([members(), gifts(), reports()]);
   if (called && !$("admin").hidden) go("admin");
 }
 async function members() {
   try {
     const all = await rpc("member_list", {});
+    const to = $("gift").elements.member, was = to.value;
+    to.replaceChildren(el("option", "고르세요"), ...all.map(m => { const o = el("option", m.approved_at ? m.name : `${m.name} (허가 전)`); o.value = m.id; return o; })); to.options[0].value = ""; to.value = was;
     const count = () => { $("members-say").textContent = `기다리는 회원 ${all.filter(m => !m.approved_at).length}명, 허가한 회원 ${all.filter(m => m.approved_at).length}명`; };
     $("members").replaceChildren(...all.map(m => {
       const c = el("input"); c.type = "checkbox"; c.checked = !!m.approved_at; c.disabled = m.admin;
@@ -339,6 +356,43 @@ async function members() {
     count();
   } catch (e) { $("members-say").textContent = adminWords(e); }
 }
+// 선물: 보내기 전에 받는 사람과 수량을 다시 보인다. once가 같으면 몇 번을 눌러도 하나만 간다.
+const KINDS = { ticket: ["가챠권", "장"], glass: ["유리 조각", "개"], key: ["스킨 해금권", "장"] };
+const gifted = (kind, n) => `${KINDS[kind][0]} ${n}${KINDS[kind][1]}`;
+// 답을 못 들은 선물의 번호. 갔는지 모르니, 취소하거나 새로고침한 뒤에 같은 것을 보내도 같은 번호로 보낸다.
+const unsure = (g, once) => { const all = JSON.parse(sessionStorage.gifts || "{}"), key = `${g.member} ${g.kind} ${g.n}`; if (once !== undefined) { all[key] = once; sessionStorage.gifts = JSON.stringify(all); } return all[key]; };
+let gift = null;
+async function gifts() {
+  try {
+    const all = await rpc("gift_list", {});
+    $("gifts").replaceChildren(...(all.length ? all.map(g => el("li", null, el("b", `${g.who}: ${gifted(g.kind, g.n)}`), g.taken_at ? ` 받음 (${time(g.taken_at)})` : " 아직 안 받음",
+      el("small", `${g.sender ?? "없어진 운영자"}, ${time(g.at)}${g.words ? ", " + g.words : ""}`))) : [el("li", "보낸 선물이 없습니다.")]));
+  } catch (e) { $("gifts").replaceChildren(el("li", adminWords(e))); }
+}
+function asking(g) { gift = g; $("gift").hidden = !!g; $("gift-sure").hidden = !g; }
+$("gift").onsubmit = ev => {
+  ev.preventDefault();
+  const f = ev.target.elements; $("gift-say").textContent = "";
+  const g = { member: f.member.value, kind: f.kind.value, n: Number(f.n.value), words: f.words.value.trim() };
+  asking({ once: unsure(g) || crypto.randomUUID(), ...g });
+  $("gift-what").replaceChildren(el("b", f.member.selectedOptions[0].textContent), " 님에게 ", el("b", gifted(gift.kind, gift.n)), `${gift.kind === "glass" ? "를" : "을"} 보냅니다. 보낸 뒤에는 되돌릴 수 없습니다.`, ...(gift.words ? [` 글: ${gift.words}`] : []));
+  $("gift-not").focus();
+};
+$("gift-not").onclick = () => asking(null);
+$("gift-now").onclick = async () => {
+  const g = gift, who = member()?.id;
+  $("gift-now").disabled = $("gift-not").disabled = true;
+  unsure(g, g.once);
+  try {
+    await rpc("send_gift", g); unsure(g, null);
+    if (member()?.id !== who) return;   // 보내는 사이에 로그아웃했다
+    $("gift-say").textContent = `보냈습니다. ${gifted(g.kind, g.n)}`; $("gift").reset(); asking(null);
+  } catch (e) {
+    if (member()?.id !== who) return;
+    $("gift-say").textContent = `${adminWords(e)} 갔는지는 보낸 기록에서 확인해 주세요. 같은 선물은 다시 눌러도 한 번만 갑니다.`;
+  } finally { $("gift-now").disabled = $("gift-not").disabled = false; }
+  $("gifts-open").open = true; await gifts();
+};
 async function reports() {
   try {
     const which = $("which").value, [all, fresh, unsure, notes] = await Promise.all([...[which, "new", "unsure"].map(which => rpc("bug_list", { which })), rpc("bug_notes", {})]), said = new Map(notes.map(n => [n.report, n]));
