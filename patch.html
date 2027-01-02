@@ -15,13 +15,18 @@
 <main>
 <!--versions-->
 <style>
-html{scroll-padding-top:5rem}
+html{scroll-padding-top:9rem}
+.patch-history{flex-wrap:wrap}
+.patch-history [data-index]{display:flex;gap:.35rem;width:100%;overflow-x:auto;padding:.2rem 0}
+.patch-history [hidden]{display:none}
+.patch-history a{flex:none;font-size:.9rem;padding:.4rem .65rem;border-radius:.5rem;text-decoration:none;border:1px solid var(--line)}
+.patch-history a[aria-current],.patch-history a:hover{background:var(--accent-text);color:var(--panel)}
 .patch-history{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:.4rem;padding:.45rem .8rem;background:var(--panel);box-shadow:0 2px 0 var(--line);color:var(--accent-text);font-size:1rem;font-weight:750}
 .patch-history label{margin:0}
 .patch-history select{max-width:62%;min-width:0;margin:0;cursor:pointer;border-radius:.48rem}
 .patch-history select:focus-visible{outline:2px solid var(--accent-text);outline-offset:2px}
 </style>
-<nav class="patch-history" aria-label="패치 내역 이동"><label for="patch-version">서버 패치</label><select id="patch-version"><option value="211">211 · 최신</option><option value="210">210</option></select></nav>
+<nav class="patch-history" aria-label="패치 내역 이동"><label for="patch-version">서버 패치</label><select id="patch-version"><option value="211">211 · 최신</option><option value="210">210</option></select><div data-index="211"><a href="#v211.3">211.3 · 최신 핫픽스</a><a href="#v211.2">211.2</a><a href="#v211.1">211.1</a><a href="#v211">211 서버패치</a></div><div data-index="210" hidden><a href="#v210">210 서버패치</a></div></nav>
 <!--/versions-->
 <article data-server="211"><header id="v211.3"><p class="kicker">와장창 던전　 /　 패치 내역</p><h1>업데이트 211.3</h1><p class="status">배포 완료</p><p class="intro">머리 위 장식 칭호의 최대 너비를 줄였습니다.</p><nav class="jump"><a href="#install">설치 안내</a><a href="#mail">우편 받기</a></nav></header>
 <section id="v211.3-1"><p class="kicker">01　 /　 211.3</p><h2>칭호 표시 조정</h2><p>랭킹 1위 칭호의 날개를 짧게 다듬고, 긴 이름에 따라 장식이 늘어나지 않도록 했습니다. 일반 칭호와 획득 알림은 그대로입니다.</p>
@@ -252,6 +257,13 @@ html{scroll-padding-top:5rem}
  function select(group){
    for(const entry of groups)entry.hidden=entry!==group;
    picker.value=group.dataset.server;
+   for(const bar of document.querySelectorAll('[data-index]')){
+     bar.hidden=bar.dataset.index!==picker.value;
+     if(bar.hidden)continue;
+     const chosen=Array.from(bar.children).find(a=>a.hash===location.hash.split('-')[0])||bar.firstElementChild;
+     for(const a of bar.children)if(a===chosen)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current');
+     bar.scrollLeft=chosen.offsetLeft-bar.firstElementChild.offsetLeft;
+   }
    for(const link of topLinks)link.hash=first(group).id;
  }
  function follow(){
